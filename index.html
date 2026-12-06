@@ -1088,6 +1088,12 @@ button,[role="button"],input[type="button"],input[type="submit"],input[type="res
 </div>
 
 <script id="mainScript">
+const safeLS=(()=>{const mem={};let real=null;try{real=window.localStorage;real.setItem('__t','1');real.removeItem('__t');}catch(e){real=null;}
+return{getItem(k){try{return real?real.getItem(k):(k in mem?mem[k]:null)}catch(e){return k in mem?mem[k]:null}},
+setItem(k,v){try{if(real)real.setItem(k,String(v));else mem[k]=String(v)}catch(e){mem[k]=String(v)}},
+removeItem(k){try{if(real)real.removeItem(k)}catch(e){}delete mem[k]},
+get length(){try{return real?real.length:Object.keys(mem).length}catch(e){return Object.keys(mem).length}},
+key(i){try{return real?real.key(i):(Object.keys(mem)[i]||null)}catch(e){return Object.keys(mem)[i]||null}}};})();
 const PRISTINE_HTML = document.documentElement.outerHTML;
 const MS_TAG = '<scr' + 'ipt id="mainScript">';
 const fileInput = document.getElementById('fileInput');
@@ -1442,7 +1448,7 @@ exportLoveImgBtn.addEventListener('click', ()=>{
 });
 
 // Dark mode
-const savedTheme = localStorage.getItem('wa-viewer-theme');
+const savedTheme = safeLS.getItem('wa-viewer-theme');
 const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
 if(savedTheme === 'dark' || (!savedTheme && prefersDark)){
   document.body.classList.add('dark');
@@ -1451,7 +1457,7 @@ if(savedTheme === 'dark' || (!savedTheme && prefersDark)){
 themeToggle.addEventListener('click', ()=>{
   const isDark = document.body.classList.toggle('dark');
   themeToggle.textContent = isDark ? '☀️' : '🌙';
-  try{ localStorage.setItem('wa-viewer-theme', isDark ? 'dark' : 'light'); }catch(e){}
+  try{ safeLS.setItem('wa-viewer-theme', isDark ? 'dark' : 'light'); }catch(e){}
 });
 
 // Keyboard shortcut: "/" or Ctrl/Cmd+F focuses the search box while a chat is open
@@ -1479,11 +1485,11 @@ const FONT_SIZES = {small:'12.8px', medium:'14.2px', large:'16px'};
 
 function loadSettings(){
   try{
-    return JSON.parse(localStorage.getItem('wa-viewer-settings')) || {accent:0, fontSize:'medium'};
+    return JSON.parse(safeLS.getItem('wa-viewer-settings')) || {accent:0, fontSize:'medium'};
   }catch(e){ return {accent:0, fontSize:'medium'}; }
 }
 function saveSettings(s){
-  try{ localStorage.setItem('wa-viewer-settings', JSON.stringify(s)); }catch(e){}
+  try{ safeLS.setItem('wa-viewer-settings', JSON.stringify(s)); }catch(e){}
 }
 function applySettings(s){
   const a = ACCENTS[s.accent] || ACCENTS[0];
@@ -2514,13 +2520,13 @@ function hashText(str){
 }
 function loadStarred(){
   try{
-    const raw = localStorage.getItem(storageKey);
+    const raw = safeLS.getItem(storageKey);
     starredIds = new Set(raw ? JSON.parse(raw) : []);
   }catch(e){ starredIds = new Set(); }
 }
 function saveStarred(){
   try{
-    localStorage.setItem(storageKey, JSON.stringify([...starredIds]));
+    safeLS.setItem(storageKey, JSON.stringify([...starredIds]));
   }catch(e){ /* storage unavailable, ignore */ }
 }
 
@@ -3178,6 +3184,7 @@ function resolveDateQuery(rawQuery){
 
 const __arCache = {};
 function arPattern(q){
+  q = String(q).slice(0, 100);
   const D = '[\\u064B-\\u065F\\u0670\\u0640]*';
   const cls = {'ا':'[اأإآٱ]','أ':'[اأإآٱ]','إ':'[اأإآٱ]','آ':'[اأإآٱ]','ي':'[يى]','ى':'[يى]','ه':'[هة]','ة':'[هة]'};
   let out = '';
@@ -3189,12 +3196,16 @@ function arPattern(q){
 }
 function arRe(q, flags){
   const k = q + '|' + flags;
-  return __arCache[k] || (__arCache[k] = new RegExp(arPattern(q), flags));
+  if(__arCache[k]) return __arCache[k];
+  try{ return (__arCache[k] = new RegExp(arPattern(q), flags)); }
+  catch(e){ return (__arCache[k] = /(?!)/); }
 }
 function highlightText(escapedContent, q){
   if(!q) return escapedContent;
-  const re = new RegExp('(' + arPattern(q) + ')', 'ig');
-  return escapedContent.replace(re, '<mark>$1</mark>');
+  try{
+    const re = new RegExp('(' + arPattern(q) + ')', 'ig');
+    return escapedContent.replace(re, '<mark>$1</mark>');
+  }catch(e){ return escapedContent; }
 }
 
 function escapeHtml(str){
@@ -3275,11 +3286,11 @@ function hydrateFromEmbedded(data){
 
   // 2) privacy mode
   const pt=$('privacyToggle');
-  if(localStorage.getItem('wa-viewer-privacy')==='1'){ document.body.classList.add('privacy'); pt.classList.add('on'); }
+  if(safeLS.getItem('wa-viewer-privacy')==='1'){ document.body.classList.add('privacy'); pt.classList.add('on'); }
   pt.addEventListener('click',()=>{
     const on=document.body.classList.toggle('privacy');
     pt.classList.toggle('on',on);
-    localStorage.setItem('wa-viewer-privacy',on?'1':'0');
+    safeLS.setItem('wa-viewer-privacy',on?'1':'0');
   });
   messagesEl.addEventListener('click',e=>{
     if(!document.body.classList.contains('privacy')) return;
@@ -3955,10 +3966,10 @@ window.__trCore=(function(){
   function sync(){
     const k=key();if(cur===k)return;
     const t=T();Object.keys(t).forEach(x=>delete t[x]);cur=k;
-    try{Object.assign(t,JSON.parse(localStorage.getItem(k)||'{}'));}catch(e){}
+    try{Object.assign(t,JSON.parse(safeLS.getItem(k)||'{}'));}catch(e){}
   }
-  function save(){sync();try{localStorage.setItem(cur,JSON.stringify(Object.fromEntries(Object.entries(T()).filter(([a,b])=>b))));}catch(e){}}
-  function saveTo(k,name,text){try{const o=JSON.parse(localStorage.getItem(k)||'{}');o[name]=text;localStorage.setItem(k,JSON.stringify(o));}catch(e){}}
+  function save(){sync();try{safeLS.setItem(cur,JSON.stringify(Object.fromEntries(Object.entries(T()).filter(([a,b])=>b))));}catch(e){}}
+  function saveTo(k,name,text){try{const o=JSON.parse(safeLS.getItem(k)||'{}');o[name]=text;safeLS.setItem(k,JSON.stringify(o));}catch(e){}}
   return {key,sync,save,saveTo,chatId};
 })();
 
@@ -4116,7 +4127,7 @@ window.__trCore=(function(){
   const keyOfSrc=src=>{for(const k in mediaMap){if(mediaMap[k]===src)return k;}return null;};
   let busy=false,stop=false;
   async function one(key,model){
-    const it={key};const pm=localStorage.getItem('wa-viewer-tr-model')||'Xenova/whisper-base',pl=localStorage.getItem('wa-viewer-tr-lang')||'arabic';const ck=window.__trCore.key();const t=await window.__tr.transcribeOne(it,model||pm,pl,()=>{});
+    const it={key};const pm=safeLS.getItem('wa-viewer-tr-model')||'Xenova/whisper-base',pl=safeLS.getItem('wa-viewer-tr-lang')||'arabic';const ck=window.__trCore.key();const t=await window.__tr.transcribeOne(it,model||pm,pl,()=>{});
     const tx=t||'(مفيش كلام واضح)';if(window.__trCore.key()!==ck){window.__trCore.saveTo(ck,key,tx);throw new Error('الشات اتغيّر، التفريغ اتحفظ للشات القديم');}
     ld();T()[key]=tx;sv();return tx;
   }
@@ -4152,8 +4163,8 @@ window.__trCore=(function(){
     body.insertBefore(box,body.children[1]||null);
     const stat=()=>{ld();const n=vs.filter(v=>T()[v.key]).length;$('tr2Stat').textContent='اتفرّغ '+n+' من '+vs.length+' ريكورد. التفريغ بيظهر تحت كل ريكورد في الشات وبيدخل في البحث.';};
     stat();
-    $('tr2Model').value=localStorage.getItem('wa-viewer-tr-model')||'Xenova/whisper-base';$('tr2Lang').value=localStorage.getItem('wa-viewer-tr-lang')||'arabic';
-    $('tr2Model').onchange=e=>localStorage.setItem('wa-viewer-tr-model',e.target.value);$('tr2Lang').onchange=e=>localStorage.setItem('wa-viewer-tr-lang',e.target.value);
+    $('tr2Model').value=safeLS.getItem('wa-viewer-tr-model')||'Xenova/whisper-base';$('tr2Lang').value=safeLS.getItem('wa-viewer-tr-lang')||'arabic';
+    $('tr2Model').onchange=e=>safeLS.setItem('wa-viewer-tr-model',e.target.value);$('tr2Lang').onchange=e=>safeLS.setItem('wa-viewer-tr-lang',e.target.value);
     $('tr2Read').onclick=()=>{ld();const rows=vs.slice().sort((a,b)=>a.m.timestamp-b.m.timestamp).filter(v=>T()[v.key]);
       if(!rows.length){$('tr2Out').textContent='لسه مفيش تفريغ.';return;}
       $('tr2Out').innerHTML='<input id="tr2Q" placeholder="🔎 دور في النص" style="width:100%;padding:6px;border:1px solid #8886;border-radius:10px;margin:6px 0"><div id="tr2R"></div><button class="ex-b" id="tr2Copy" type="button">📋 انسخ الكل</button>';
@@ -4183,12 +4194,14 @@ if(window.__EMBEDDED_CHAT__){
 </script>
 <!-- muse-fix: localStorage export/import -->
 <div style="margin:12px;text-align:center">
- <button onclick="museExportLS()">تصدير البيانات</button>
- <label style="cursor:pointer">استيراد <input type="file" accept=".json" style="display:none" onchange="museImportLS(this)"></label>
+ <button onclick="museExportLS()" style="min-height:44px;padding:10px 18px">تصدير البيانات</button>
+ <label style="cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:10px 18px">استيراد <input type="file" accept=".json" style="display:none" onchange="museImportLS(this)"></label>
 </div>
 <script>
-function museExportLS(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);d[k]=localStorage.getItem(k);}var b=new Blob([JSON.stringify(d)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup.json';a.click();}
-function museImportLS(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);Object.keys(d).forEach(function(k){localStorage.setItem(k,d[k]);});location.reload();}catch(e){alert('ملف غير صالح');}};r.readAsText(f);}
+function museLS(){try{if(typeof safeLS!=='undefined'&&safeLS)return safeLS;}catch(e){}try{return window.localStorage;}catch(e){return null;}}
+function museToast(m){var t=document.getElementById('muse-toast');if(!t){t=document.createElement('div');t.id='muse-toast';t.style.cssText='position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:999px;z-index:9999;font-weight:700;max-width:90%;text-align:center';document.body.appendChild(t);}t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none';},2600);}
+function museExportLS(){var d={};try{var ls=museLS();if(!ls)throw 0;for(var i=0;i<ls.length;i++){var k=ls.key(i);if(k)d[k]=ls.getItem(k);}}catch(e){museToast('التخزين غير متاح');return;}var b=new Blob([JSON.stringify(d)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup.json';a.click();}
+function museImportLS(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d||typeof d!=='object'||Array.isArray(d))throw 0;var ls=museLS();if(!ls)throw 0;Object.keys(d).forEach(function(k){ls.setItem(k,String(d[k]));});location.reload();}catch(e){museToast('ملف غير صالح');}};r.readAsText(f);}
 </script>
 <!-- muse-fix: زر تثبيت التطبيق (beforeinstallprompt + تعليمات يدوية عربية) -->
 <button id="pwa-install-btn" hidden>تثبيت التطبيق</button>

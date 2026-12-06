@@ -913,7 +913,9 @@
   body.dark .heat-cell[data-l="3"]{ background:#25b58b; } body.dark .heat-cell[data-l="4"]{ background:#5fe3bd; }
   .heat-note{ font-size:11px; color:var(--wa-sub); margin-top:4px; min-height:16px; }
 </style>
-<link rel="manifest" href="./manifest.json"></head>
+<link rel="manifest" href="./manifest.json"><style>/* simfix-2026-12-06 tap targets: min touch size 44x44px (simulation #5) */
+button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]{min-height:44px;min-width:44px}
+</style></head>
 <body>
 <div class="app" id="app">
 

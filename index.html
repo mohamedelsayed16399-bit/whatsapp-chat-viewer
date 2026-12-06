@@ -1086,6 +1086,7 @@
 
 <script id="mainScript">
 const PRISTINE_HTML = document.documentElement.outerHTML;
+const MS_TAG = '<scr' + 'ipt id="mainScript">';
 const fileInput = document.getElementById('fileInput');
 const dropZone = document.getElementById('dropZone');
 const errorBox = document.getElementById('errorBox');
@@ -1354,8 +1355,8 @@ exportMergedBtn.addEventListener('click', async ()=>{
       sub: chatSub.textContent
     };
     const jsonStr = JSON.stringify(payload).replace(/<\/script>/g, '<\\/script>');
-    const injected = `<script>window.__EMBEDDED_CHAT__ = ${jsonStr};<\/script>\n<script id="mainScript">`;
-    const finalHtml = PRISTINE_HTML.replace('<script id="mainScript">', injected);
+    const injected = `<script>window.__EMBEDDED_CHAT__ = ${jsonStr};<\/script>\n` + MS_TAG;
+    const finalHtml = PRISTINE_HTML.replace(MS_TAG, injected);
     const blob = new Blob([finalHtml], {type:'text/html'});
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');

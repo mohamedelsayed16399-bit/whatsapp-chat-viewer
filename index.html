@@ -1004,6 +1004,7 @@
         <b>📊 إحصائيات المحادثة</b>
         <div>
           <button id="exportStatsImgBtn" title="تصدير كصورة">📤</button>
+          <button id="exportStatsPdfBtn" title="تصدير ملخص PDF">📕</button>
           <button id="closeStatsBtn">✕</button>
         </div>
       </div>
@@ -1112,6 +1113,7 @@ const statsOverlay = document.getElementById('statsOverlay');
 const statsBody = document.getElementById('statsBody');
 const closeStatsBtn = document.getElementById('closeStatsBtn');
 const exportStatsImgBtn = document.getElementById('exportStatsImgBtn');
+const exportStatsPdfBtn = document.getElementById('exportStatsPdfBtn');
 const loveBtn = document.getElementById('loveBtn');
 const loveOverlay = document.getElementById('loveOverlay');
 const loveBody = document.getElementById('loveBody');
@@ -1385,6 +1387,42 @@ statsOverlay.addEventListener('click', (e)=>{
 });
 exportStatsImgBtn.addEventListener('click', ()=>{
   exportCardAsImage(document.querySelector('#statsOverlay .stats-card'), 'احصائيات-الشات.png');
+});
+
+exportStatsPdfBtn.addEventListener('click', async ()=>{
+  if(typeof html2pdf === 'undefined'){
+    showTempNotice('تعذر تحميل أداة الـ PDF — تأكد إنك متصل بالإنترنت وجرب تاني.');
+    return;
+  }
+  const originalLabel = exportStatsPdfBtn.textContent;
+  exportStatsPdfBtn.disabled = true;
+  exportStatsPdfBtn.textContent = '⏳';
+  let clone = null;
+  try{
+    clone = document.querySelector('#statsOverlay .stats-card').cloneNode(true);
+    clone.querySelectorAll('button').forEach(el => el.remove());
+    clone.style.position = 'fixed';
+    clone.style.left = '-9999px';
+    clone.style.top = '0';
+    clone.style.maxWidth = '650px';
+    document.body.appendChild(clone);
+
+    await html2pdf().set({
+      margin: 8,
+      filename: 'ملخص-المحادثة.pdf',
+      image: { type: 'jpeg', quality: 0.92 },
+      html2canvas: { scale: 2, useCORS: true },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+      pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+    }).from(clone).save();
+  } catch(err){
+    console.error(err);
+    showTempNotice('حصل خطأ في تجهيز الـ PDF، جرب تاني.');
+  } finally {
+    if(clone && clone.parentNode) clone.parentNode.removeChild(clone);
+    exportStatsPdfBtn.disabled = false;
+    exportStatsPdfBtn.textContent = originalLabel;
+  }
 });
 
 loveBtn.addEventListener('click', ()=>{

@@ -1590,7 +1590,8 @@ importStarredBackupInput.addEventListener('change', async (e)=>{
     renderMessages();
     showTempNotice(`تم استيراد ${data.starred.length} رسالة مميزة.`);
   } catch(err){
-    console.error(err);
+    // SIM-FIX-5: invalid import must not log the raw SyntaxError to console;
+    // the in-page notice below is the only feedback.
     showTempNotice('تعذر قراءة ملف النسخة الاحتياطية.');
   }
 });

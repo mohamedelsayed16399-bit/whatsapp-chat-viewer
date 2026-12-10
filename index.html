@@ -3053,6 +3053,7 @@ function renderMessages(){
  const row = document.createElement('div');
  row.className = 'bubble-row ' + (isOut ? 'out' : 'in');
  row.setAttribute('data-msg-id', m.id);
+
  const bubble = document.createElement('div');
  const isStarred = starredIds.has(m.id);
  bubble.className = 'bubble ' + (isOut ? 'out' : 'in') + (isStarred ? ' starred' : '');
@@ -3071,8 +3072,7 @@ function renderMessages(){
  } else if(isVideoFile(key)){
  inner += `<video class="media-video" src="${mediaMap[key]}" controls preload="metadata"></video>`;
  } else if(isAudioFile(key)){
- inner += `<div class="audio-wrap"><audio class="media-audio" src="${mediaMap[key]}" controls preload="metadata"></audio><span class="audio-duration"></span></div>`;
- }
+ inner += `<div class="audio-wrap"><audio class="media-audio" src="${mediaMap[key]}" controls preload="metadata"></audio><span class="audio-duration"></span></div>`; }
  } else {
  inner += `<span class="media-missing">ملف مرفق (${escapeHtml(attachName)}) — مش موجود، ابعت كمان الـ zip بالميديا</span>`;
  }
@@ -3615,51 +3615,68 @@ function hydrateFromEmbedded(data){
  const [A,B]=a.senders; const pa=a.per[A],pb=a.per[B]; const cards=[];
  const grad=['#075e54,#128c7e','#6a11cb,#2575fc','#f7971e,#ff512f','#11998e,#38ef7d','#ee0979,#ff6a00','#1e3c72,#2a5298','#8e2de2,#4a00e0','#141e30,#243b55','#cb2d3e,#ef473a'];
  let gi=0; const g=()=>'linear-gradient(160deg,'+grad[gi++%grad.length]+')';
-    cards.push({bg:g(),e:'🎁',t:'ملخص محادثتكم',big:fmtN(a.n),s:'رسالة في '+fmtN(a.spanDays)+' يوم<br>من '+dstr(a.first)+'<br>لحد '+dstr(a.last)});
+    cards.push({bg:g(),ic:'gift',t:'ملخص محادثتكم',big:fmtN(a.n),s:'رسالة في '+fmtN(a.spanDays)+' يوم<br>من '+dstr(a.first)+'<br>لحد '+dstr(a.last)});
  const allN=Object.keys(a.per).sort((x,y)=>a.per[y].msgs-a.per[x].msgs);
  if(allN.length>2){
-      cards.push({bg:g(),e:'👥',t:'ترتيب الجروب (حسب الرسايل)',big:esc(allN[0]),s:allN.length+' مشارك، والأول كتب '+Math.round(a.per[allN[0]].msgs/a.n*100)+'% من الكلام',rows:allN.slice(0,6).map(n=>[n,fmtN(a.per[n].msgs)])});
+      cards.push({bg:g(),ic:'chat',t:'ترتيب الجروب (حسب الرسايل)',big:esc(allN[0]),s:allN.length+' مشارك، والأول كتب '+Math.round(a.per[allN[0]].msgs/a.n*100)+'% من الكلام',rows:allN.slice(0,6).map(n=>[n,fmtN(a.per[n].msgs)])});
  const lf=allN.slice().sort((x,y)=>a.per[y].laugh-a.per[x].laugh)[0],ni=allN.slice().sort((x,y)=>a.per[y].late-a.per[x].late)[0],st=allN.slice().sort((x,y)=>a.per[y].starts-a.per[x].starts)[0];
-      cards.push({bg:g(),e:'🎖️',t:'جوايز الجروب',big:'',s:'',rows:[['😂 ملك الضحك: '+lf,fmtN(a.per[lf].laugh)],['<svg class="ic"><use href="#ic-owl"/></svg> بومة الجروب: '+ni,fmtN(a.per[ni].late)+' رسالة بعد 12'],['<svg class="ic"><use href="#ic-rocket"/></svg> بيفتح الكلام: '+st,fmtN(a.per[st].starts)+' مرة']]});
+      cards.push({bg:g(),ic:'trophy',t:'جوايز الجروب',big:'',s:'',rows:[['😂 ملك الضحك: '+lf,fmtN(a.per[lf].laugh)],['<svg class="ic"><use href="#ic-owl"/></svg> بومة الجروب: '+ni,fmtN(a.per[ni].late)+' رسالة بعد 12'],['<svg class="ic"><use href="#ic-rocket"/></svg> بيفتح الكلام: '+st,fmtN(a.per[st].starts)+' مرة']]});
  }
  if(B){
  const tot=pa.msgs+pb.msgs; const top=pa.msgs>=pb.msgs?A:B; const pct=Math.round(Math.max(pa.msgs,pb.msgs)/tot*100);
-      cards.push({bg:g(),e:'🗣️',t:'مين بيرغي أكتر؟',big:esc(top),s:'كتب '+pct+'% من الرسايل',rows:[[A,fmtN(pa.msgs)+' رسالة'],[B,fmtN(pb.msgs)+' رسالة'],[A+' كلمات',fmtN(pa.words)],[B+' كلمات',fmtN(pb.words)]]});
+      cards.push({bg:g(),ic:'speech',t:'مين بيرغي أكتر؟',big:esc(top),s:'كتب '+pct+'% من الرسايل',rows:[[A,fmtN(pa.msgs)+' رسالة'],[B,fmtN(pb.msgs)+' رسالة'],[A+' كلمات',fmtN(pa.words)],[B+' كلمات',fmtN(pb.words)]]});
  const st=pa.starts>=pb.starts?A:B;
-      cards.push({bg:g(),e:'🚀',t:'مين بيبدأ الكلام؟',big:esc(st),s:'بيفتح الموضوع بعد ما الشات يسكت 6 ساعات أو أكتر',rows:[[A,fmtN(pa.starts)+' مرة'],[B,fmtN(pb.starts)+' مرة']]});
+      cards.push({bg:g(),ic:'rocket',t:'مين بيبدأ الكلام؟',big:esc(st),s:'بيفتح الموضوع بعد ما الشات يسكت 6 ساعات أو أكتر',rows:[[A,fmtN(pa.starts)+' مرة'],[B,fmtN(pb.starts)+' مرة']]});
  const ow=pa.avgHour>=pb.avgHour?A:B;
-      cards.push({bg:g(),e:'🦉',t:'بومة الليل',big:esc(ow),s:'متوسط وقت رسايله الساعة '+hlab(Math.max(pa.avgHour,pb.avgHour)),rows:[[A+' سهر بعد 12',fmtN(pa.late)],[B+' سهر بعد 12',fmtN(pb.late)]]});
+      cards.push({bg:g(),ic:'owl',t:'بومة الليل',big:esc(ow),s:'متوسط وقت رسايله الساعة '+hlab(Math.max(pa.avgHour,pb.avgHour)),rows:[[A+' سهر بعد 12',fmtN(pa.late)],[B+' سهر بعد 12',fmtN(pb.late)]]});
  const rr=[pa,pb].map((p,i)=>({n:a.senders[i],v:p.medReply})).filter(x=>x.v!=null).sort((x,y)=>x.v-y.v);
-      if(rr.length) cards.push({bg:g(),e:'⚡',t:'أسرع رد',big:esc(rr[0].n),s:'بيرد في النص ده تقريبا في '+dur(rr[0].v),rows:rr.map(x=>[x.n,dur(x.v)])});
-      cards.push({bg:g(),e:'😂',t:'ميتر الضحك والحب',big:fmtN(pa.laugh+pb.laugh),s:'ضحكة (هههه/😂) و'+fmtN(pa.love+pb.love)+' كلمة حب ❤️',rows:[[A+' ضحك',fmtN(pa.laugh)],[B+' ضحك',fmtN(pb.laugh)],[A+' حب',fmtN(pa.love)],[B+' حب',fmtN(pb.love)]]});
+      if(rr.length) cards.push({bg:g(),ic:'bolt',t:'أسرع رد',big:esc(rr[0].n),s:'بيرد في النص ده تقريبا في '+dur(rr[0].v),rows:rr.map(x=>[x.n,dur(x.v)])});
+      cards.push({bg:g(),ic:'chat',t:'ميتر الضحك والحب',big:fmtN(pa.laugh+pb.laugh),s:'ضحكة (هههه/😂) و'+fmtN(pa.love+pb.love)+' كلمة حب ❤️',rows:[[A+' ضحك',fmtN(pa.laugh)],[B+' ضحك',fmtN(pb.laugh)],[A+' حب',fmtN(pa.love)],[B+' حب',fmtN(pb.love)]]});
  const sorry=pa.sorry>=pb.sorry?A:B;
-      if(pa.sorry+pb.sorry>0) cards.push({bg:g(),e:'🙏',t:'بطل الاعتذار',big:esc(sorry),s:'قال "معلش/آسف" أكتر',rows:[[A,fmtN(pa.sorry)],[B,fmtN(pb.sorry)]]});
+      if(pa.sorry+pb.sorry>0) cards.push({bg:g(),ic:'heart',t:'بطل الاعتذار',big:esc(sorry),s:'قال "معلش/آسف" أكتر',rows:[[A,fmtN(pa.sorry)],[B,fmtN(pb.sorry)]]});
  } else {
       cards.push({bg:g(),e:'🦉',t:'وقتك المفضل',big:hlab(pa.avgHour),s:'متوسط وقت رسايلك'});
  }
-    cards.push({bg:g(),e:'🔥',t:'أطول سلسلة أيام ورا بعض',big:fmtN(a.streak)+' يوم',s:'كلمتوا بعض كل يوم من غير ما يفوت يوم'});
-    cards.push({bg:g(),e:'📅',t:'أكتر يوم زحمة',big:fmtN(a.busiestN),s:'رسالة في يوم واحد<br>'+dstr(a.busiestDate)});
-    if(a.maxGap) cards.push({bg:g(),e:'🧊',t:'أطول سكوت',big:dur(a.maxGap.ms),s:'من '+dstr(a.maxGap.from)+'<br>لحد '+dstr(a.maxGap.to)});
+    cards.push({bg:g(),ic:'flame',t:'أطول سلسلة أيام ورا بعض',big:fmtN(a.streak)+' يوم',s:'كلمتوا بعض كل يوم من غير ما يفوت يوم'});
+    cards.push({bg:g(),ic:'calendar',t:'أكتر يوم زحمة',big:fmtN(a.busiestN),s:'رسالة في يوم واحد<br>'+dstr(a.busiestDate)});
+    if(a.maxGap) cards.push({bg:g(),ic:'clock',t:'أطول سكوت',big:dur(a.maxGap.ms),s:'من '+dstr(a.maxGap.from)+'<br>لحد '+dstr(a.maxGap.to)});
  const words={}; Object.values(a.per).forEach(p=>Object.entries(p.cnt).forEach(([w,c])=>words[w]=(words[w]||0)+c));
  const tw=Object.entries(words).sort((x,y)=>y[1]-x[1]).slice(0,24);
-    if(tw.length){const mx=tw[0][1]; cards.push({bg:g(),e:'☁️',t:'سحابة الكلمات',cloud:tw.map(([w,c])=>[w,12+Math.round(c/mx*26)]),s:'أكتر كلمة: «'+esc(tw[0][0])+'» ('+fmtN(tw[0][1])+' مرة)'});}
+    if(tw.length){const mx=tw[0][1]; cards.push({bg:g(),ic:'letters',t:'سحابة الكلمات',cloud:tw.map(([w,c])=>[w,12+Math.round(c/mx*26)]),s:'أكتر كلمة: «'+esc(tw[0][0])+'» ('+fmtN(tw[0][1])+' مرة)'});}
  const emo={}; Object.values(a.per).forEach(p=>Object.entries(p.emo).forEach(([e,c])=>emo[e]=(emo[e]||0)+c));
  const te=Object.entries(emo).sort((x,y)=>y[1]-x[1])[0];
  if(te) cards.push({bg:g(),e:te[0],t:'إيموجي الشات',big:fmtN(te[1])+' مرة',s:'دي أكتر إيموجي اتبعتت بينكم'});
  try{const vc={};let vt=0;allMessages.forEach(m=>{if(window.__voice&&window.__voice.isVoice(m)){vc[m.sender]=(vc[m.sender]||0)+1;vt++;}});
-      if(vt>0){const vn=Object.keys(vc).sort((x,y)=>vc[y]-vc[x]);cards.push({bg:g(),e:'🎙️',t:'ملك الريكوردات',big:esc(vn[0]),s:'بعت '+fmtN(vc[vn[0]])+' رسالة صوتية من '+fmtN(vt),rows:vn.slice(0,5).map(n=>[n,fmtN(vc[n])+' ريكورد'])});}}catch(e){}
-    cards.push({bg:g(),e:'✨',t:'الخلاصة',big:'شات حلو!',s:'اتعمل بـ عارض شات واتساب<br>كل حاجة بتتحسب في جهازك ومفيش حاجة بتترفع لأي سيرفر'});
+      if(vt>0){const vn=Object.keys(vc).sort((x,y)=>vc[y]-vc[x]);cards.push({bg:g(),ic:'mic',t:'ملك الريكوردات',big:esc(vn[0]),s:'بعت '+fmtN(vc[vn[0]])+' رسالة صوتية من '+fmtN(vt),rows:vn.slice(0,5).map(n=>[n,fmtN(vc[n])+' ريكورد'])});}}catch(e){}
+    cards.push({bg:g(),ic:'sparkle',t:'الخلاصة',big:'شات حلو!',s:'اتعمل بـ عارض شات واتساب<br>كل حاجة بتتحسب في جهازك ومفيش حاجة بتترفع لأي سيرفر'});
  return cards;
  }
 
  /* ---- canvas export of a card (RTL text) ---- */
- function cardToPng(card,idx,total){
+ function drawSym(x,name,cx,cy,size){
+  try{
+   const sym=document.querySelector('#ic-'+name); if(!sym) return;
+   const vb=(sym.getAttribute('viewBox')||'0 0 24 24').split(/\s+/).map(Number);
+   const sc=size/Math.max(vb[2]||24,vb[3]||24);
+   x.save(); x.translate(cx-size/2,cy-size/2); x.scale(sc,sc);
+   x.strokeStyle='#fff'; x.fillStyle='#fff'; x.lineWidth=1.8; x.lineCap='round'; x.lineJoin='round';
+   [].forEach.call(sym.children,function(el){
+     const t=el.tagName.toLowerCase();
+     if(t==='path'){const p=new Path2D(el.getAttribute('d')); if(el.getAttribute('fill')) x.fill(p); else x.stroke(p);}
+     else if(t==='circle'){x.beginPath();x.arc(+el.getAttribute('cx'),+el.getAttribute('cy'),+el.getAttribute('r'),0,7);x.stroke();}
+     else if(t==='rect'){x.beginPath();x.rect(+el.getAttribute('x'),+el.getAttribute('y'),+el.getAttribute('width'),+el.getAttribute('height'));x.stroke();}
+     else if(t==='line'){x.beginPath();x.moveTo(+el.getAttribute('x1'),+el.getAttribute('y1'));x.lineTo(+el.getAttribute('x2'),+el.getAttribute('y2'));x.stroke();}
+   });
+   x.restore();
+  }catch(e){}
+ }
+function cardToPng(card,idx,total){
  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
  const cols=card.bg.match(/#[0-9a-f]{6}/gi);const gr=x.createLinearGradient(0,0,W,H);gr.addColorStop(0,cols[0]);gr.addColorStop(1,cols[1]);x.fillStyle=gr;x.fillRect(0,0,W,H);
  x.direction='rtl';x.textAlign='center';x.fillStyle='#fff';
  const plain=s=>String(s||'').replace(/<br>/g,'\n').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"');
  const wrap=(t,y,size,lh,w)=>{x.font='700 '+size+'px Segoe UI, Tahoma, Arial, sans-serif';t.split('\n').forEach(par=>{let line='';par.split(' ').forEach(wd=>{const test=line?line+' '+wd:wd;if(x.measureText(test).width>w&&line){x.fillText(line,W/2,y);y+=lh;line=wd;}else line=test;});x.fillText(line,W/2,y);y+=lh;});return y;};
- let y=250; x.font='150px Segoe UI Emoji, Apple Color Emoji, sans-serif';x.fillText(card.e,W/2,y);y+=110;
+ let y=250; drawSym(x,card.ic,W/2,y-60,170);y+=110;
  x.globalAlpha=.9;y=wrap(plain(card.t),y,48,64,900);x.globalAlpha=1;y+=20;
  if(card.big){y=wrap(plain(card.big),y+40,card.big.length>9?96:130,150,900);}
  if(card.cloud){let yy=y+20;const ws=card.cloud.slice();let line=[],lw=0;const lines=[];ws.forEach(([w,s])=>{x.font='700 '+(s*2)+'px Segoe UI, Tahoma, Arial';const wd=x.measureText(w).width+34;if(lw+wd>920&&line.length){lines.push(line);line=[];lw=0;}line.push([w,s,wd]);lw+=wd;});if(line.length)lines.push(line);lines.forEach(l=>{const tw=l.reduce((s,q)=>s+q[2],0);let px=W/2+tw/2;const mxs=Math.max(...l.map(q=>q[1]));l.forEach(([w,s,wd])=>{x.font='700 '+(s*2)+'px Segoe UI, Tahoma, Arial';x.textAlign='right';x.fillText(w,px-17,yy+mxs);px-=wd;});yy+=mxs*2+14;});x.textAlign='center';y=yy;}
@@ -3676,7 +3693,7 @@ function hydrateFromEmbedded(data){
  function show(){
  const c=cards[ci],el=$('wrCard');el.style.background=c.bg;
  el.innerHTML='<div class="wr-bars">'+cards.map((_,i)=>'<i class="'+(i<=ci?'on':'')+'"></i>').join('')+'</div><button class="wr-x" id="wrClose"><svg class="ic"><use href="#ic-close"/></svg></button><div class="wr-tap" style="left:0" data-d="1"></div><div class="wr-tap" style="right:0" data-d="-1"></div>'+
- '<div class="wr-emoji">'+esc(c.e)+'</div><div class="wr-t">'+c.t+'</div>'+(c.big?'<div class="wr-big">'+c.big+'</div>':'')+
+ '<div class="wr-emoji">'+(c.ic?'<svg class="wr-ic" viewBox="0 0 24 24"><use href="#ic-'+c.ic+'"/></svg>':'')+'</div><div class="wr-t">'+c.t+'</div>'+(c.big?'<div class="wr-big">'+c.big+'</div>':'')+
       (c.cloud?'<div class="wr-cloud">'+c.cloud.map(([w,s],i)=>'<span style="font-size:'+s+'px;font-weight:700;opacity:'+(0.65+0.35*s/38)+'">'+esc(w)+'</span>').join('')+'</div>':'')+
  (c.s?'<div class="wr-s">'+c.s+'</div>':'')+(c.rows?'<div class="wr-rows">'+c.rows.map(r=>'<div class="wr-row"><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>').join('')+'</div>':'')+
  '<div class="wr-nav"><button id="wrPrev"><svg class="ic"><use href="#ic-chevronleft"/></svg>السابق</button><button id="wrSave"><svg class="ic"><use href="#ic-inbox"/></svg>صورة</button><button id="wrAll"><svg class="ic"><use href="#ic-package"/></svg>كل الصور</button><button id="wrNext">التالي <svg class="ic"><use href="#ic-chevronleft"/></svg></button></div>';
@@ -4469,7 +4486,7 @@ function museImportLS(inp){var f=inp.files[0];if(!f)return;if(f.size>2000000){mu
 </script>
 
 <svg id="ic-extra" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="ic-arrowup" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol><symbol id="ic-arrowdown" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></symbol><symbol id="ic-chevronup" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol><symbol id="ic-chevronedown" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="ic-chevronleft" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol><symbol id="ic-chevronright" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol><symbol id="ic-play" viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></symbol><symbol id="ic-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol><symbol id="ic-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol><symbol id="ic-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3l2.9 6.2 6.8.9-5 4.7 1.3 6.7L12 18.3 5.9 21.5 7.3 14.8l-5-4.7 6.8-.9z"/></symbol><symbol id="ic-star-o" viewBox="0 0 24 24"><path d="M12 3l2.9 6.2 6.8.9-5 4.7 1.3 6.7L12 18.3 5.9 21.5 7.3 14.8l-5-4.7 6.8-.9z"/></symbol></svg>
-</body>
+<style id="ui-fix-3">.love-metric-row{gap:10px}.love-metric-row>span:first-child{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}.love-metric-row>span:last-child{flex:0 0 auto;white-space:nowrap}.stats-card{overflow-x:hidden}.stats-card>div:not(.stats-header){padding-left:14px;padding-right:14px;box-sizing:border-box}.wr-emoji{display:flex;justify-content:center;align-items:center;min-height:124px}.wr-emoji .wr-ic{width:112px;height:112px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}</style></body>
 <style id="ui-fix-2">.bubble{display:flex;flex-direction:column;align-items:flex-start}.bubble>.meta{order:9;align-self:flex-end;margin-top:1px;font-size:11px;line-height:1;opacity:.65}.filter-bar{overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none}.filter-bar::-webkit-scrollbar{display:none}.filter-bar>input{flex:1 1 150px;min-width:110px}.filter-bar>select,.filter-bar>button{flex:0 0 auto}</style></html>
 
 

@@ -3072,8 +3072,7 @@ function renderMessages(){
  } else if(isVideoFile(key)){
  inner += `<video class="media-video" src="${mediaMap[key]}" controls preload="metadata"></video>`;
  } else if(isAudioFile(key)){
- inner += `<div class="audio-wrap"><audio class="media-audio" src="${mediaMap[key]}" controls preload="metadata"></audio><span class="audio-duration"></span></div>`; }
- } else {
+ inner += `<div class="audio-wrap"><audio class="media-audio" src="${mediaMap[key]}" controls preload="metadata"></audio><span class="audio-duration"></span></div>`; } } else {
  inner += `<span class="media-missing">ملف مرفق (${escapeHtml(attachName)}) — مش موجود، ابعت كمان الـ zip بالميديا</span>`;
  }
  } else {
@@ -3813,7 +3812,7 @@ function cardToPng(card,idx,total){
  real().forEach(m=>{const c=(m.content||'').toLowerCase();let n=0,i=-1;while((i=c.indexOf(q,i+1))>=0)n++;if(!n)return;total+=n;const k=m.timestamp.getFullYear()*12+m.timestamp.getMonth();mo[k]=(mo[k]||0)+n;by[m.sender]=(by[m.sender]||0)+n;if(!first)first=m;last=m;});
  if(!total){out.innerHTML='الكلمة دي مش موجودة في الشات.';return;}
  const ks=Object.keys(mo).map(Number).sort((a,b)=>a-b),mx=Math.max(...ks.map(k=>mo[k]));
- out.innerHTML='<div style="font-size:14px;line-height:1.8">«'+esc(q)+'» اتقالت <b>'+total+'</b>مرة<br>'+Object.entries(by).map(([s,n])=>esc(s)+': '+n).join(' • ')+'<br>أول مرة: '+esc(first.date)+' ('+esc(first.sender)+') • آخر مرة: '+esc(last.date)+'</div>'+ks.map(k=>'<div class="ex-bar"><span style="width:92px;flex:none">'+MN[k%12]+' '+Math.floor(k/12)+'</span><span class="b" style="width:'+Math.max(2,mo[k]/mx*100)+'%"></span><small>'+mo[k]+'</small></div>').join('');
+ out.innerHTML='<div style="font-size:14px;line-height:1.8">«'+esc(q)+'» اتقالت <b>'+total+'</b> مرة<br>'+Object.entries(by).map(([s,n])=>esc(s)+': '+n).join(' • ')+'<br>أول مرة: '+esc(first.date)+' ('+esc(first.sender)+') • آخر مرة: '+esc(last.date)+'</div>'+ks.map(k=>'<div class="ex-bar"><span style="width:92px;flex:none">'+MN[k%12]+' '+Math.floor(k/12)+'</span><span class="b" style="width:'+Math.max(2,mo[k]/mx*100)+'%"></span><small>'+mo[k]+'</small></div>').join('');
  }
  let quiz=null;
  function newQ(){
@@ -3946,7 +3945,7 @@ function cardToPng(card,idx,total){
  const all=allMessages.filter(m=>!m.system&&m.sender&&m.timestamp&&!isNaN(m.timestamp));
  const tot={};all.forEach(m=>tot[m.sender]=(tot[m.sender]||0)+1);
  const vs=[];all.forEach(m=>{const v=isVoice(m);if(v)vs.push({m,name:v.name,key:v.name?v.name.toLowerCase():null,dur:null});});
- if(!vs.length){body.innerHTML='<div style="font-size:14px;line-height:1.8">مفيش رسائل صوتية في الشات ده.<br>لو الملف txt من غير ميديا، ابعت التصدير <b>مع الوسائط (zip)</b>وهتتحسب المدد كمان.</div>';return;}
+ if(!vs.length){body.innerHTML='<div style="font-size:14px;line-height:1.8">مفيش رسائل صوتية في الشات ده.<br>لو الملف "txt" من غير ميديا، ابعت التصدير <b>مع الوسائط (zip)</b> وهتتحسب المدد كمان.</div>';return;}
  const withMedia=vs.filter(v=>v.key&&mediaMap[v.key]);
  body.innerHTML='<div id="vProg" style="font-size:13px">بنقيس مدد '+N(withMedia.length)+' رسالة صوتية...</div>';
  const BATCH=6;let done=0;
@@ -3963,7 +3962,7 @@ function cardToPng(card,idx,total){
  const per={};vs.forEach(v=>{const p=per[v.m.sender]||(per[v.m.sender]={n:0,d:0,k:0,max:0});p.n++;if(v.dur!=null){p.d+=v.dur;p.k++;if(v.dur>p.max)p.max=v.dur;}});
  const names=Object.keys(per).sort((a,b)=>per[b].n-per[a].n);
  const totalDur=known.reduce((s,v)=>s+v.dur,0);
- let h='<div style="font-size:14px;line-height:1.9"><b>'+N(vs.length)+'</b>رسالة صوتية ('+(vs.length/Object.values(tot).reduce((a,b)=>a+b,0)*100).toFixed(1)+'% من الشات)';
+ let h='<div style="font-size:14px;line-height:1.9"><b>'+N(vs.length)+'</b> رسالة صوتية ('+(vs.length/Object.values(tot).reduce((a,b)=>a+b,0)*100).toFixed(1)+'% من الشات)';
  if(known.length)h+='<br>إجمالي المدة: <b>'+fmtD(totalDur)+'</b>• المتوسط: <b>'+fmtD(totalDur/known.length)+'</b>• أطول: <b>'+fmtD(Math.max(...known.map(v=>v.dur)))+'</b>';
  else h+='<br><span style="color:#b26a00">المدد مش متاحة: الملف من غير ميديا ('+(nm?'الملفات الصوتية ماتفتحتش في المتصفح ده':'ارفع zip مع الوسائط')+'). الإحصائيات دي بالعدد بس.</span>';
  h+='</div>';
@@ -4066,8 +4065,8 @@ window.__trCore=(function(){
  const vs=(window.__voice&&window.__voice.last)||[];
  const items=vs.filter(v=>v.key&&mediaMap[v.key]);
  const box=document.createElement('div');box.id='trBox';box.style.cssText='margin-top:16px;border-top:1px solid #8884;padding-top:10px';
- if(!items.length){box.innerHTML='<b><svg class="ic"><use href="#ic-pen"/></svg>تفريغ الصوت لنص</b><div style="font-size:12px;opacity:.75;margin-top:4px">محتاج تصدير واتساب <b>مع الوسائط (zip)</b>عشان الملفات الصوتية تبقى موجودة.</div>';body.appendChild(box);return;}
- box.innerHTML='<b><svg class="ic"><use href="#ic-pen"/></svg>تفريغ الصوت لنص (تجريبي)</b><div style="font-size:12px;opacity:.8;line-height:1.7;margin:4px 0">بيشتغل جوه المتصفح بنموذج Whisper المجاني، والصوت <b>مبيتبعتش لأي سيرفر</b>. أول مرة بينزّل النموذج (tiny حوالي 40 ميجا، base ≈ 80 ميجا) فيُفضّل واي فاي. الدقة بالعربي المصري متوسطة، وtiny أضعف من base. بيشتغل على كروم/إيدج، وممكن يبقى بطيء على موبايل ضعيف.</div>'+
+ if(!items.length){box.innerHTML='<b><svg class="ic"><use href="#ic-pen"/></svg>تفريغ الصوت لنص</b><div style="font-size:12px;opacity:.75;margin-top:4px">محتاج تصدير واتساب <b>مع الوسائط (zip)</b> عشان الملفات الصوتية تبقى موجودة.</div>';body.appendChild(box);return;}
+ box.innerHTML='<b><svg class="ic"><use href="#ic-pen"/></svg>تفريغ الصوت لنص (تجريبي)</b><div style="font-size:12px;opacity:.8;line-height:1.7;margin:4px 0">بيشتغل جوه المتصفح بنموذج Whisper المجاني، والصوت <b>مبيتبعتش لأي سيرفر</b>. أول مرة بينزّل النموذج (tiny حوالي 40 ميجا، base ≈ 80 ميجا) فيُفضّل واي فاي. الدقة بالعربي المصري متوسطة، و tiny أضعف من base. بيشتغل على كروم/إيدج، وممكن يبقى بطيء على موبايل ضعيف.</div>'+
  '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><select id="trModel" class="ex-b"><option value="Xenova/whisper-tiny">tiny (أسرع)</option><option value="Xenova/whisper-base" selected>base (أدق)</option></select><select id="trLang" class="ex-b"><option value="arabic" selected>عربي</option><option value="english">English</option><option value="auto">تلقائي</option></select><button class="ex-b p" id="trAll">فرّغ أول 10</button><button class="ex-b" id="trDl"><svg class="ic"><use href="#ic-save"/></svg>تنزيل التفريغ</button></div>'+
  '<div id="trProg" style="font-size:12px;margin:4px 0"></div><div style="display:flex;gap:6px;margin:6px 0"><input id="trSearch" placeholder="دور جوه التفريغ" style="flex:1;padding:6px;border:1px solid #8886;border-radius:10px"></div><div id="trList"></div>';
  body.appendChild(box);
@@ -4488,5 +4487,6 @@ function museImportLS(inp){var f=inp.files[0];if(!f)return;if(f.size>2000000){mu
 <svg id="ic-extra" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="ic-arrowup" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol><symbol id="ic-arrowdown" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></symbol><symbol id="ic-chevronup" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol><symbol id="ic-chevronedown" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="ic-chevronleft" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol><symbol id="ic-chevronright" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol><symbol id="ic-play" viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></symbol><symbol id="ic-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol><symbol id="ic-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol><symbol id="ic-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3l2.9 6.2 6.8.9-5 4.7 1.3 6.7L12 18.3 5.9 21.5 7.3 14.8l-5-4.7 6.8-.9z"/></symbol><symbol id="ic-star-o" viewBox="0 0 24 24"><path d="M12 3l2.9 6.2 6.8.9-5 4.7 1.3 6.7L12 18.3 5.9 21.5 7.3 14.8l-5-4.7 6.8-.9z"/></symbol></svg>
 <style id="ui-fix-3">.love-metric-row{gap:10px}.love-metric-row>span:first-child{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}.love-metric-row>span:last-child{flex:0 0 auto;white-space:nowrap}.stats-card{overflow-x:hidden}.stats-card>div:not(.stats-header){padding-left:14px;padding-right:14px;box-sizing:border-box}.wr-emoji{display:flex;justify-content:center;align-items:center;min-height:124px}.wr-emoji .wr-ic{width:112px;height:112px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}</style></body>
 <style id="ui-fix-2">.bubble{display:flex;flex-direction:column;align-items:flex-start}.bubble>.meta{order:9;align-self:flex-end;margin-top:1px;font-size:11px;line-height:1;opacity:.65}.filter-bar{overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none}.filter-bar::-webkit-scrollbar{display:none}.filter-bar>input{flex:1 1 150px;min-width:110px}.filter-bar>select,.filter-bar>button{flex:0 0 auto}</style></html>
+
 
 

@@ -1087,6 +1087,10 @@ button,[role="button"],input[type="button"],input[type="submit"],input[type="res
 
 </div>
 
+<script id="ic-helpers">
+function icSvgEl(id){var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','ic');var u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#ic-'+id);s.appendChild(u);return s;}
+function setIc(el,id,text){if(!el)return;el.textContent='';el.appendChild(icSvgEl(id));if(text!=null&&text!==''){el.appendChild(document.createTextNode(' '+text));}}
+</script>
 <script id="mainScript">
 const safeLS=(()=>{const mem={};let real=null;try{real=window.localStorage;real.setItem('__t','1');real.removeItem('__t');}catch(e){real=null;}
 return{getItem(k){try{return real?real.getItem(k):(k in mem?mem[k]:null)}catch(e){return k in mem?mem[k]:null}},
@@ -1173,7 +1177,7 @@ dateJump.addEventListener('change', ()=>{
     dateToInput.value = '';
     typeFilter.value = '';
     starredBtn.classList.remove('active');
-    starredBtn.textContent = '<svg class="ic"><use href="#ic-star"/></svg> الرسايل المميزة';
+    starredBtn.innerHTML = '<svg class="ic"><use href="#ic-star"/></svg> الرسايل المميزة';
     renderMessages();
   }
   requestAnimationFrame(()=>{
@@ -1268,7 +1272,7 @@ function showTempFileNotice(msg){
 starredBtn.addEventListener('click', ()=>{
   showStarredOnly = !showStarredOnly;
   starredBtn.classList.toggle('active', showStarredOnly);
-  starredBtn.textContent = showStarredOnly ? '<svg class="ic"><use href="#ic-star"/></svg> كل الرسايل' : '<svg class="ic"><use href="#ic-star"/></svg> الرسايل المميزة';
+  starredBtn.innerHTML = showStarredOnly ? '<svg class="ic"><use href="#ic-star"/></svg> كل الرسايل' : '<svg class="ic"><use href="#ic-star"/></svg> الرسايل المميزة';
   currentPage = 1;
   viewFromStart = false;
   renderMessages();
@@ -1452,11 +1456,11 @@ const savedTheme = safeLS.getItem('wa-viewer-theme');
 const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
 if(savedTheme === 'dark' || (!savedTheme && prefersDark)){
   document.body.classList.add('dark');
-  themeToggle.textContent = '<svg class="ic"><use href="#ic-sun"/></svg>';
+  themeToggle.innerHTML = '<svg class="ic"><use href="#ic-sun"/></svg>';
 }
 themeToggle.addEventListener('click', ()=>{
   const isDark = document.body.classList.toggle('dark');
-  themeToggle.textContent = isDark ? '<svg class="ic"><use href="#ic-sun"/></svg>' : '<svg class="ic"><use href="#ic-moon"/></svg>';
+  themeToggle.innerHTML = isDark ? '<svg class="ic"><use href="#ic-sun"/></svg>' : '<svg class="ic"><use href="#ic-moon"/></svg>';
   try{ safeLS.setItem('wa-viewer-theme', isDark ? 'dark' : 'light'); }catch(e){}
 });
 
@@ -1629,7 +1633,7 @@ function jumpToMessage(id){
   senderFilterValue = '';
   senderFilter.value = '';
   starredBtn.classList.remove('active');
-  starredBtn.textContent = '<svg class="ic"><use href="#ic-star"/></svg> الرسايل المميزة';
+  starredBtn.innerHTML = '<svg class="ic"><use href="#ic-star"/></svg> الرسايل المميزة';
   renderMessages();
   requestAnimationFrame(()=>{
     const target = messagesEl.querySelector(`[data-msg-id="${id}"]`);
@@ -1677,9 +1681,23 @@ printBtn.addEventListener('click', ()=>{
   window.print();
 });
 
+function ensureHtml2Canvas(){
+  if(typeof html2canvas !== 'undefined') return Promise.resolve(true);
+  if(window.__h2cLoading) return window.__h2cLoading;
+  window.__h2cLoading = new Promise(res=>{
+    const s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+    s.onload=()=>res(typeof html2canvas!=='undefined');
+    s.onerror=()=>res(false);
+    document.head.appendChild(s);
+  });
+  return window.__h2cLoading;
+}
+
 async function exportCardAsImage(cardEl, filename){
   if(!cardEl) return;
-  if(typeof html2canvas === 'undefined'){
+  const okTool = await ensureHtml2Canvas();
+  if(!okTool){
     showTempNotice('تعذر تحميل أداة التصدير — تأكد إنك متصل بالإنترنت وجرب تاني.');
     return;
   }
@@ -2825,7 +2843,7 @@ function renderChat(text){
 
   showStarredOnly = false;
   starredBtn.classList.remove('active');
-  starredBtn.textContent = '<svg class="ic"><use href="#ic-star"/></svg> الرسايل المميزة';
+  starredBtn.innerHTML = '<svg class="ic"><use href="#ic-star"/></svg> الرسايل المميزة';
   searchQuery = '';
   searchInput.value = '';
   senderFilterValue = '';
@@ -2858,7 +2876,8 @@ function jumpSearchMatch(direction){
   const targetId = searchMatchIds[searchMatchIndex];
   currentPage = Math.max(currentPage, Math.ceil((searchMatchIndex + 1) / PAGE_SIZE));
   renderMessages();
-  requestAnimationFrame(()=>{    const row = messagesEl.querySelector(`[data-msg-id="${targetId}"]`);
+  requestAnimationFrame(()=>{
+    const row = messagesEl.querySelector(`[data-msg-id="${targetId}"]`);
     if(row){
       row.scrollIntoView({behavior:'smooth', block:'center'});
       const bubble = row.querySelector('.bubble');
@@ -2950,20 +2969,19 @@ function renderMessages(){
   if(showStarredOnly && list.length === 0 && !q && !dateRange && !senderFilterValue && !advActive){
     const empty = document.createElement('div');
     empty.className = 'empty-starred';
-    empty.textContent = '<svg class="ic"><use href="#ic-star"/></svg> لسه مفيش رسايل متحفظة كمميزة. دوس على النجمة اللي فوق أي رسالة عشان تحفظها هنا.';
+    empty.innerHTML = '<svg class="ic"><use href="#ic-star"/></svg> لسه مفيش رسايل متحفظة كمميزة. دوس على النجمة اللي فوق أي رسالة عشان تحفظها هنا.';
     messagesEl.appendChild(empty);
     return;
   }
   if(list.length === 0){
     const empty = document.createElement('div');
     empty.className = 'no-results';
-    empty.textContent = '<svg class="ic"><use href="#ic-search"/></svg> مفيش رسايل مطابقة للبحث/الفلتر ده.';
+    empty.innerHTML = '<svg class="ic"><use href="#ic-search"/></svg> مفيش رسايل مطابقة للبحث/الفلتر ده.';
     messagesEl.appendChild(empty);
     return;
   }
 
-  const flatView = showStarredOnly || !!q || !!dateRange || !!senderFilterValue || advActive;
-  const headAnchored = flatView || viewFromStart;
+  const flatView = showStarredOnly || !!q || !!dateRange || !!senderFilterValue || advActive;  const headAnchored = flatView || viewFromStart;
   lastListLength = list.length;
   let lastDate = null;
 
@@ -3699,7 +3717,7 @@ function hydrateFromEmbedded(data){
   const anchor=$('statsBtn');
   if(anchor){
     [['wrappedBtn','<svg class="ic"><use href="#ic-gift"/></svg> ملخص الشات (Wrapped)',openWrapped],['otdBtn','<svg class="ic"><use href="#ic-clock"/></svg> في مثل النهاردة',openOTD],['anonBtn','<svg class="ic"><use href="#ic-eyeoff"/></svg> تصدير بدون أسماء',exportAnon]].forEach(([id,label,fn])=>{
-      const b=document.createElement('button');b.id=id;b.textContent=label;b.addEventListener('click',fn);anchor.parentNode.insertBefore(b,anchor);
+      const b=document.createElement('button');b.id=id;b.innerHTML=label;b.addEventListener('click',fn);anchor.parentNode.insertBefore(b,anchor);
     });
   }
   window.__wrappedApi={analyze,buildCards,cardToPng};
@@ -3799,7 +3817,7 @@ function hydrateFromEmbedded(data){
   }
   $('exTabs').onclick=e=>{const b=e.target.closest('button');if(b)open(b.dataset.t);};
   const anchor=$('statsBtn');
-  if(anchor){const b=document.createElement('button');b.id='exploreBtn';b.textContent='<svg class="ic"><use href="#ic-compass"/></svg> استكشاف (خريطة، زمن، لعبة)';b.addEventListener('click',()=>open('heat'));anchor.parentNode.insertBefore(b,anchor);}
+  if(anchor){const b=document.createElement('button');b.id='exploreBtn';b.innerHTML = '<svg class="ic"><use href="#ic-compass"/></svg> استكشاف (خريطة، زمن، لعبة)';b.addEventListener('click',()=>open('heat'));anchor.parentNode.insertBefore(b,anchor);}
   window.__explorer={open};
 })();
 
@@ -3852,7 +3870,7 @@ function hydrateFromEmbedded(data){
     ov.style.display='flex';
   }
   const anchor=$('statsBtn');
-  if(anchor){const b=document.createElement('button');b.id='deepBtn';b.textContent='<svg class="ic"><use href="#ic-microscope"/></svg> تحليل أعمق';b.addEventListener('click',open);anchor.parentNode.insertBefore(b,anchor);}
+  if(anchor){const b=document.createElement('button');b.id='deepBtn';b.innerHTML = '<svg class="ic"><use href="#ic-microscope"/></svg> تحليل أعمق';b.addEventListener('click',open);anchor.parentNode.insertBefore(b,anchor);}
   window.__deep={open,run};
 })();
 
@@ -3945,7 +3963,7 @@ function hydrateFromEmbedded(data){
       const b=new Blob(['\ufeff'+rows.join('\r\n')],{type:'text/csv;charset=utf-8'});const u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='voice-notes.csv';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);};
   }
   const anchor=$('statsBtn');
-  if(anchor){const b=document.createElement('button');b.id='voiceBtn';b.textContent='<svg class="ic"><use href="#ic-mic"/></svg> تحليل الريكوردات';b.addEventListener('click',open);anchor.parentNode.insertBefore(b,anchor);}
+  if(anchor){const b=document.createElement('button');b.id='voiceBtn';b.innerHTML = '<svg class="ic"><use href="#ic-mic"/></svg> تحليل الريكوردات';b.addEventListener('click',open);anchor.parentNode.insertBefore(b,anchor);}
   window.__voice={open,isVoice,get last(){return last;}};
 })();
 
@@ -4028,7 +4046,7 @@ window.__trCore=(function(){
       list.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>run([items[+b.dataset.i]]));};
     draw();$('trSearch').oninput=draw;
     const prog=$('trProg');
-    const onProg=p=>{if(p&&p.status==='progress'&&p.file){prog.textContent='<svg class="ic"><use href="#ic-download"/></svg> تنزيل النموذج: '+(p.file.split('/').pop())+' '+Math.round(p.progress||0)+'%';}else if(p&&p.status==='ready'){prog.textContent='<svg class="ic"><use href="#ic-check"/></svg> النموذج جاهز';}};
+    const onProg=p=>{if(p&&p.status==='progress'&&p.file){setIc(prog,'download','تنزيل النموذج: '+(p.file.split('/').pop())+' '+Math.round(p.progress||0)+'%');}else if(p&&p.status==='ready'){prog.innerHTML = '<svg class="ic"><use href="#ic-check"/></svg> النموذج جاهز';}};
     async function run(arr){
       if(busy)return;busy=true;const model=$('trModel').value,lang=$('trLang').value;
       try{
@@ -4036,10 +4054,10 @@ window.__trCore=(function(){
           const it=arr[k];if(T[it.key])continue;
           prog.textContent='⏳ بنفرّغ '+(k+1)+' / '+arr.length+'...';
           try{const ck=window.__trCore.key();const tx=await transcribeOne(it,model,lang,onProg)||'(مفيش كلام واضح)';if(window.__trCore.key()!==ck){window.__trCore.saveTo(ck,it.key,tx);prog.textContent='الشات اتغيّر، التفريغ اتحفظ للشات القديم';break;}T[it.key]=tx;}
-          catch(e){console.error(e);T[it.key]='';prog.textContent='<svg class="ic"><use href="#ic-warning"/></svg> فشل: '+(e&&e.message||e);if(/fetch|network|import|load/i.test(String(e&&e.message)))break;}
+          catch(e){console.error(e);T[it.key]='';setIc(prog,'warning','فشل: '+(e&&e.message||e));if(/fetch|network|import|load/i.test(String(e&&e.message)))break;}
           trSave();draw();
         }
-        if(!/فشل/.test(prog.textContent))prog.textContent='<svg class="ic"><use href="#ic-check"/></svg> خلصنا';
+        if(!/فشل/.test(prog.textContent))prog.innerHTML = '<svg class="ic"><use href="#ic-check"/></svg> خلصنا';
       }finally{busy=false;}
     }
     $('trAll').onclick=()=>run(items.slice(0,10));
@@ -4133,17 +4151,18 @@ window.__trCore=(function(){
   function decorate(){
     const box=$('messages');if(!box||!window.__tr)return;ld();
     box.querySelectorAll('.audio-wrap').forEach(w=>{
-      if(w.dataset.trd)return;const au=w.querySelector('audio');if(!au)return;
+      if(w.__trPaint){if(!w.__trEditing){try{w.__trPaint();}catch(e){}}return;}
+      const au=w.querySelector('audio');if(!au)return;
       const key=keyOfSrc(au.getAttribute('src'));if(!key)return;w.dataset.trd='1';
       const d=document.createElement('div');w.style.flexWrap='wrap';d.className='tr-inline';d.style.cssText='flex:0 0 100%;width:100%;box-sizing:border-box;font-size:12.5px;margin-top:4px;line-height:1.6;color:#333;background:#00a88418;border-radius:8px;padding:4px 8px';
       const paint=()=>{const t=T()[key];
         if(t){d.innerHTML='📝 <span class="tr-t">'+esc(t)+'</span> <button type="button" class="tr-ed" title="عدّل النص" style="border:0;background:none;cursor:pointer;padding:0 4px">✏️</button>';d.style.display='block';
-          d.querySelector('.tr-ed').onclick=()=>{d.innerHTML='<textarea style="width:100%;min-height:60px;font:inherit;border-radius:8px;border:1px solid #8886;padding:4px"></textarea><div><button type="button" class="tr-sv" style="margin:4px 2px"><svg class="ic"><use href="#ic-save"/></svg> احفظ</button><button type="button" class="tr-cx">إلغاء</button></div>';const ta=d.querySelector('textarea');ta.value=t;
-            d.querySelector('.tr-sv').onclick=()=>{T()[key]=ta.value.trim()||'(مفيش كلام واضح)';sv();paint();};d.querySelector('.tr-cx').onclick=paint;};}
+          d.querySelector('.tr-ed').onclick=()=>{w.__trEditing=1;d.innerHTML='<textarea style="width:100%;min-height:60px;font:inherit;border-radius:8px;border:1px solid #8886;padding:4px"></textarea><div><button type="button" class="tr-sv" style="margin:4px 2px"><svg class="ic"><use href="#ic-save"/></svg> احفظ</button><button type="button" class="tr-cx">إلغاء</button></div>';const ta=d.querySelector('textarea');ta.value=t;
+            d.querySelector('.tr-sv').onclick=()=>{T()[key]=ta.value.trim()||'(مفيش كلام واضح)';sv();w.__trEditing=0;paint();};d.querySelector('.tr-cx').onclick=()=>{w.__trEditing=0;paint();};};}
         else{d.innerHTML='<button type="button" style="border:0;background:none;color:#00a884;font-weight:600;cursor:pointer;padding:0"><svg class="ic"><use href="#ic-pen"/></svg> فرّغ الريكورد ده</button>';
           d.firstChild.onclick=async()=>{if(busy){d.textContent='استنى، فيه تفريغ شغال...';return;}busy=true;d.textContent='⏳ بيفرّغ (أول مرة بينزّل النموذج)...';
-            try{await one(key);}catch(e){d.textContent='<svg class="ic"><use href="#ic-warning"/></svg> فشل: '+(e&&e.message||e);busy=false;return;}busy=false;paint();};}};
-      paint();w.appendChild(d);
+            try{await one(key);}catch(e){setIc(d,'warning','فشل: '+(e&&e.message||e));busy=false;return;}busy=false;paint();};}};
+      paint();w.__trPaint=paint;w.appendChild(d);
     });
   }
   const mo=new MutationObserver(()=>{clearTimeout(mo.t);mo.t=setTimeout(decorate,150);});
@@ -4169,12 +4188,12 @@ window.__trCore=(function(){
       $('tr2Out').innerHTML='<input id="tr2Q" placeholder="دور في النص" style="width:100%;padding:6px;border:1px solid #8886;border-radius:10px;margin:6px 0"><div id="tr2R"></div><button class="ex-b" id="tr2Copy" type="button"><svg class="ic"><use href="#ic-clipboard"/></svg> انسخ الكل</button>';
       const draw=()=>{const q=($('tr2Q').value||'').trim().toLowerCase();$('tr2R').innerHTML=rows.filter(v=>!q||T()[v.key].toLowerCase().includes(q)).map(v=>'<div class="ex-q" style="padding:8px;margin:6px 0;font-size:13px;line-height:1.7"><small>'+esc(v.m.sender)+' • '+esc(v.m.date+' '+v.m.time)+'</small><br>'+esc(T()[v.key])+'</div>').join('')||'مفيش نتيجة';};
       draw();$('tr2Q').oninput=draw;
-      $('tr2Copy').onclick=()=>{const tx=rows.map(v=>'['+v.m.date+' '+v.m.time+'] '+v.m.sender+': '+T()[v.key]).join('\n');const fb=()=>{try{const ta=document.createElement('textarea');ta.value=tx;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();$('tr2Copy').textContent=ok?'<svg class="ic"><use href="#ic-check"/></svg> اتنسخ':'<svg class="ic"><use href="#ic-warning"/></svg> المتصفح منع النسخ';}catch(e){$('tr2Copy').textContent='<svg class="ic"><use href="#ic-warning"/></svg> المتصفح منع النسخ';}};
-        try{navigator.clipboard.writeText(tx).then(()=>{$('tr2Copy').textContent='<svg class="ic"><use href="#ic-check"/></svg> اتنسخ';},fb);}catch(e){fb();}};};
+      $('tr2Copy').onclick=()=>{const tx=rows.map(v=>'['+v.m.date+' '+v.m.time+'] '+v.m.sender+': '+T()[v.key]).join('\n');const fb=()=>{try{const ta=document.createElement('textarea');ta.value=tx;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();$('tr2Copy').innerHTML = ok?'<svg class="ic"><use href="#ic-check"/></svg> اتنسخ':'<svg class="ic"><use href="#ic-warning"/></svg> المتصفح منع النسخ';}catch(e){$('tr2Copy').innerHTML = '<svg class="ic"><use href="#ic-warning"/></svg> المتصفح منع النسخ';}};
+        try{navigator.clipboard.writeText(tx).then(()=>{$('tr2Copy').innerHTML = '<svg class="ic"><use href="#ic-check"/></svg> اتنسخ';},fb);}catch(e){fb();}};};
     $('tr2All').onclick=async()=>{if(busy)return;busy=true;stop=false;const todo=vs.filter(v=>!T()[v.key]);const t0=Date.now();let done=0;
       for(const v of todo){if(stop)break;$('tr2Prog').textContent='⏳ '+(done+1)+' / '+todo.length+(done?' • باقي حوالي '+Math.round((Date.now()-t0)/done*(todo.length-done)/60000)+' دقيقة':' (أول واحد بينزّل النموذج)');
-        try{await one(v.key);}catch(e){$('tr2Prog').textContent='<svg class="ic"><use href="#ic-warning"/></svg> وقف بسبب: '+(e&&e.message||e);break;}done++;stat();}
-      busy=false;if(!/⚠️/.test($('tr2Prog').textContent))$('tr2Prog').textContent=stop?'⏹ اتوقف. اللي خلص اتحفظ.':'<svg class="ic"><use href="#ic-check"/></svg> خلصنا الكل';stat();decorate();};
+        try{await one(v.key);}catch(e){setIc($('tr2Prog'),'warning','وقف بسبب: '+(e&&e.message||e));break;}done++;stat();}
+      busy=false;if(!/وقف بسبب|⚠️/.test($('tr2Prog').textContent))$('tr2Prog').innerHTML = stop?'⏹ اتوقف. اللي خلص اتحفظ.':'<svg class="ic"><use href="#ic-check"/></svg> خلصنا الكل';stat();decorate();};
     $('tr2Stop').onclick=()=>{stop=true;};
     $('tr2Words').onclick=()=>{ld();const by={};vs.forEach(v=>{if(T()[v.key])(by[v.m.sender]=by[v.m.sender]||[]).push(T()[v.key]);});
       const names=Object.keys(by);if(!names.length){$('tr2Out').textContent='لسه مفيش تفريغ. دوس "فرّغ الكل" الأول.';return;}
@@ -4225,7 +4244,211 @@ function museImportLS(inp){var f=inp.files[0];if(!f)return;if(f.size>2000000){mu
   #pwa-install-btn{order:0;flex:0 0 100%!important;width:100%!important;min-height:44px!important;height:auto!important;white-space:nowrap!important;font-size:14px!important;padding:0 12px!important;box-sizing:border-box}
   #app.app{order:1;flex:0 0 100%!important;width:100%!important;max-width:100%!important;min-width:0!important;min-height:calc(100vh - 58px)!important}
 }
-</style><style id="ui-icons-css">.ic{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-0.22em;flex:0 0 auto}button .ic,label .ic{margin-inline-end:5px}button > .ic:only-child,label > .ic:only-child{margin:0}.stat-row .ic,.stat-section-title .ic,.gallery-tab .ic,.stat-row b .ic{margin-inline-end:4px}</style><svg id="ui-icons" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="ic-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9.5 13.9 11.4 12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/></symbol><symbol id="ic-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 6.2A9.7 9.7 0 0112 6c5 0 9 6 9 6a17 17 0 01-2.5 3.3"/><path d="M6.2 8.2A17 17 0 003 12s4 6 9 6a9.6 9.6 0 003.9-.8"/><path d="M9.9 9.9a3 3 0 004.2 4.2"/></symbol><symbol id="ic-moon" viewBox="0 0 24 24"><path d="M20.5 13.3A8.5 8.5 0 1111 3.6a6.6 6.6 0 009.5 9.7z"/></symbol><symbol id="ic-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M4.6 7.2l2 1.2M17.4 15.6l2 1.2M4.6 16.8l2-1.2M17.4 8.4l2-1.2"/></symbol><symbol id="ic-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol><symbol id="ic-wrench" viewBox="0 0 24 24"><path d="M15.2 4.6a4.6 4.6 0 00-6 6L4 15.8 8.2 20l5.2-5.2a4.6 4.6 0 006-6l-2.9 2.9-2.8-2.8z"/></symbol><symbol id="ic-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 17l4.6-4.6 3.2 3.2 2.4-2.4 4.8 4.8"/></symbol><symbol id="ic-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3 12h18"/></symbol><symbol id="ic-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0"/><path d="M12 18v3"/></symbol><symbol id="ic-link" viewBox="0 0 24 24"><path d="M9.5 14.5l5-5"/><path d="M11 7l1.6-1.6a3.8 3.8 0 015.4 5.4L16.4 12.4"/><path d="M13 17l-1.6 1.6a3.8 3.8 0 01-5.4-5.4L7.6 11.6"/></symbol><symbol id="ic-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M4.5 19.5h15"/></symbol><symbol id="ic-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V5M16 20v-7M22 20H2"/></symbol><symbol id="ic-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-9.4A4.1 4.1 0 0112 8a4.1 4.1 0 017.5 2.6C19.5 15.4 12 20 12 20z"/></symbol><symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.8L12 16.9l-5.3 2.7 1.1-5.8-4.3-4.1 5.9-.8z"/></symbol><symbol id="ic-folder" viewBox="0 0 24 24"><path d="M3.5 7.5A2 2 0 015.5 5.5h3.4l2 2.4h7.6a2 2 0 012 2v7.6a2 2 0 01-2 2H5.5a2 2 0 01-2-2z"/></symbol><symbol id="ic-package" viewBox="0 0 24 24"><path d="M12 3l8 4.2v9.6L12 21l-8-4.2V7.2z"/><path d="M4 7.2l8 4.3 8-4.3M12 11.5V21"/></symbol><symbol id="ic-doc" viewBox="0 0 24 24"><path d="M14 3.5H7.5a2 2 0 00-2 2v13a2 2 0 002 2h9a2 2 0 002-2V8z"/><path d="M14 3.5V8h4.5"/><path d="M8.5 12.5h7M8.5 16h5"/></symbol><symbol id="ic-printer" viewBox="0 0 24 24"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="7" rx="2"/><path d="M7 15h10v5H7z"/></symbol><symbol id="ic-undo" viewBox="0 0 24 24"><path d="M9 7H5v4"/><path d="M5 11a7 7 0 1114 0 7 7 0 01-7 7"/></symbol><symbol id="ic-share" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M4.5 14v4.5a2 2 0 002 2h11a2 2 0 002-2V14"/></symbol><symbol id="ic-book" viewBox="0 0 24 24"><path d="M4.5 5.5A2 2 0 016.5 3.5h12v17h-12a2 2 0 01-2-2z"/><path d="M4.5 5.5v12"/><path d="M9 8h6M9 11.5h6"/></symbol><symbol id="ic-inbox" viewBox="0 0 24 24"><path d="M4 13.5l2.2-7A2 2 0 018.1 5h7.8a2 2 0 011.9 1.5l2.2 7"/><path d="M4 13.5h4l1.2 2.2h5.6L16 13.5h4v4.6a2 2 0 01-2 2H6a2 2 0 01-2-2z"/></symbol><symbol id="ic-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M14.5 5.5l3 3"/></symbol><symbol id="ic-save" viewBox="0 0 24 24"><path d="M5 4.5h11L19.5 8v11.5a1 1 0 01-1 1h-13a1 1 0 01-1-1v-14a1 1 0 011-1z"/><path d="M8 4.5v5h7v-5M8 20.5v-6h8v6"/></symbol><symbol id="ic-letters" viewBox="0 0 24 24"><path d="M3 18l4.5-12 4.5 12M4.6 14h5.8"/><path d="M20.5 18v-5.2a3 3 0 00-6 0M20.5 15h-3a1.6 1.6 0 000 3.2h3"/></symbol><symbol id="ic-clipboard" viewBox="0 0 24 24"><rect x="6" y="4.5" width="12" height="16" rx="2"/><path d="M9.5 4.5V3h5v1.5"/><path d="M9.5 10h5M9.5 13.5h5"/></symbol><symbol id="ic-bookopen" viewBox="0 0 24 24"><path d="M12 6.5C10 4.8 7 4.5 4.5 5.5v12c2.5-1 5.5-.7 7.5 1 2-1.7 5-2 7.5-1v-12C17 4.5 14 4.8 12 6.5z"/><path d="M12 6.5v12"/></symbol><symbol id="ic-bolt" viewBox="0 0 24 24"><path d="M13.5 3L6 13.5h5L10.5 21 18 10.5h-5z"/></symbol><symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol><symbol id="ic-searchplus" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4M11 8.5v5M8.5 11h5"/></symbol><symbol id="ic-warning" viewBox="0 0 24 24"><path d="M12 4.5l8.5 15H3.5z"/><path d="M12 9.5v4.2M12 16.4v.6"/></symbol><symbol id="ic-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-10"/></symbol><symbol id="ic-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5a2 2 0 01-2 2H9l-5 3.5V5.5z"/><path d="M8 9.5h8M8 12.8h5"/></symbol><symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.5V12l3.2 2"/></symbol><symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></symbol><symbol id="ic-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8 10V7.5a4 4 0 018 0V10"/></symbol><symbol id="ic-phone" viewBox="0 0 24 24"><path d="M7 3.5h3l1.5 4-2 1.5a11 11 0 005.5 5.5l1.5-2 4 1.5v3a2 2 0 01-2.2 2A16 16 0 015 5.7 2 2 0 017 3.5z"/></symbol><symbol id="ic-camera" viewBox="0 0 24 24"><rect x="3" y="6.5" width="13" height="11" rx="2.5"/><path d="M16 10.5l5-2.5v8l-5-2.5z"/></symbol><symbol id="ic-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M14.8 9.2l-1.6 4.4-4.4 1.6 1.6-4.4z"/></symbol><symbol id="ic-flame" viewBox="0 0 24 24"><path d="M12 21c3.3 0 6-2.4 6-5.6 0-4.3-6-11.4-6-11.4S6 11.1 6 15.4C6 18.6 8.7 21 12 21z"/></symbol><symbol id="ic-trophy" viewBox="0 0 24 24"><path d="M7 4.5h10v4a5 5 0 01-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 002.5 4M17 6h2.5a2.5 2.5 0 01-2.5 4"/><path d="M12 13.5V17M8.5 20h7"/></symbol><symbol id="ic-gift" viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11.5" rx="2"/><path d="M3.5 13.5h17M12 9v11.5"/><path d="M12 9S10.5 4 8 4a2 2 0 000 5zM12 9s1.5-5 4-5a2 2 0 010 5z"/></symbol><symbol id="ic-rocket" viewBox="0 0 24 24"><path d="M12 3c3.5 2 5.5 5.5 5.5 9.5L12 17l-5.5-4.5C6.5 8.5 8.5 5 12 3z"/><circle cx="12" cy="9.5" r="1.6"/><path d="M9 15.5L7 21l3-1.5M15 15.5L17 21l-3-1.5"/></symbol><symbol id="ic-owl" viewBox="0 0 24 24"><path d="M5 9.5a7 7 0 0114 0v4a7 7 0 01-14 0z"/><circle cx="9.5" cy="10.5" r="1.6"/><circle cx="14.5" cy="10.5" r="1.6"/></symbol><symbol id="ic-speech" viewBox="0 0 24 24"><path d="M4 5.5h16v9a2 2 0 01-2 2H10l-6 4V5.5z"/><path d="M8.5 10.5h7"/></symbol><symbol id="ic-scissors" viewBox="0 0 24 24"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.7 8.2L19 18M8.7 15.8L19 6"/></symbol><symbol id="ic-microscope" viewBox="0 0 24 24"><path d="M9 4.5h4v7H9z"/><path d="M11 11.5v3"/><path d="M6.5 19.5h11"/><path d="M8 16.5a6 6 0 008-5"/></symbol><symbol id="ic-ruler" viewBox="0 0 24 24"><rect x="2.5" y="8.5" width="19" height="7" rx="1.5"/><path d="M7 9.8v3M11 9.2v4M15 8.6v3M19 8v4"/></symbol><symbol id="ic-chartline" viewBox="0 0 24 24"><path d="M4 19.5V4.5M4 19.5h15.5"/><path d="M7 15l4-4 3 2.5 5-6"/></symbol><symbol id="ic-swap" viewBox="0 0 24 24"><path d="M4 8.5h13l-3-3M20 15.5H7l3 3"/></symbol><symbol id="ic-arrowleft" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></symbol></svg></body>
+</style><style id="ui-icons-css">.ic{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-0.22em;flex:0 0 auto}button .ic,label .ic{margin-inline-end:5px}button > .ic:only-child,label > .ic:only-child{margin:0}.stat-row .ic,.stat-section-title .ic,.gallery-tab .ic,.stat-row b .ic{margin-inline-end:4px}</style><svg id="ui-icons" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="ic-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9.5 13.9 11.4 12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/></symbol><symbol id="ic-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 6.2A9.7 9.7 0 0112 6c5 0 9 6 9 6a17 17 0 01-2.5 3.3"/><path d="M6.2 8.2A17 17 0 003 12s4 6 9 6a9.6 9.6 0 003.9-.8"/><path d="M9.9 9.9a3 3 0 004.2 4.2"/></symbol><symbol id="ic-moon" viewBox="0 0 24 24"><path d="M20.5 13.3A8.5 8.5 0 1111 3.6a6.6 6.6 0 009.5 9.7z"/></symbol><symbol id="ic-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M4.6 7.2l2 1.2M17.4 15.6l2 1.2M4.6 16.8l2-1.2M17.4 8.4l2-1.2"/></symbol><symbol id="ic-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol><symbol id="ic-wrench" viewBox="0 0 24 24"><path d="M15.2 4.6a4.6 4.6 0 00-6 6L4 15.8 8.2 20l5.2-5.2a4.6 4.6 0 006-6l-2.9 2.9-2.8-2.8z"/></symbol><symbol id="ic-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 17l4.6-4.6 3.2 3.2 2.4-2.4 4.8 4.8"/></symbol><symbol id="ic-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3 12h18"/></symbol><symbol id="ic-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0"/><path d="M12 18v3"/></symbol><symbol id="ic-link" viewBox="0 0 24 24"><path d="M9.5 14.5l5-5"/><path d="M11 7l1.6-1.6a3.8 3.8 0 015.4 5.4L16.4 12.4"/><path d="M13 17l-1.6 1.6a3.8 3.8 0 01-5.4-5.4L7.6 11.6"/></symbol><symbol id="ic-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M4.5 19.5h15"/></symbol><symbol id="ic-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V5M16 20v-7M22 20H2"/></symbol><symbol id="ic-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-9.4A4.1 4.1 0 0112 8a4.1 4.1 0 017.5 2.6C19.5 15.4 12 20 12 20z"/></symbol><symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.8L12 16.9l-5.3 2.7 1.1-5.8-4.3-4.1 5.9-.8z"/></symbol><symbol id="ic-folder" viewBox="0 0 24 24"><path d="M3.5 7.5A2 2 0 015.5 5.5h3.4l2 2.4h7.6a2 2 0 012 2v7.6a2 2 0 01-2 2H5.5a2 2 0 01-2-2z"/></symbol><symbol id="ic-package" viewBox="0 0 24 24"><path d="M12 3l8 4.2v9.6L12 21l-8-4.2V7.2z"/><path d="M4 7.2l8 4.3 8-4.3M12 11.5V21"/></symbol><symbol id="ic-doc" viewBox="0 0 24 24"><path d="M14 3.5H7.5a2 2 0 00-2 2v13a2 2 0 002 2h9a2 2 0 002-2V8z"/><path d="M14 3.5V8h4.5"/><path d="M8.5 12.5h7M8.5 16h5"/></symbol><symbol id="ic-printer" viewBox="0 0 24 24"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="7" rx="2"/><path d="M7 15h10v5H7z"/></symbol><symbol id="ic-undo" viewBox="0 0 24 24"><path d="M9 7H5v4"/><path d="M5 11a7 7 0 1114 0 7 7 0 01-7 7"/></symbol><symbol id="ic-share" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M4.5 14v4.5a2 2 0 002 2h11a2 2 0 002-2V14"/></symbol><symbol id="ic-book" viewBox="0 0 24 24"><path d="M4.5 5.5A2 2 0 016.5 3.5h12v17h-12a2 2 0 01-2-2z"/><path d="M4.5 5.5v12"/><path d="M9 8h6M9 11.5h6"/></symbol><symbol id="ic-inbox" viewBox="0 0 24 24"><path d="M4 13.5l2.2-7A2 2 0 018.1 5h7.8a2 2 0 011.9 1.5l2.2 7"/><path d="M4 13.5h4l1.2 2.2h5.6L16 13.5h4v4.6a2 2 0 01-2 2H6a2 2 0 01-2-2z"/></symbol><symbol id="ic-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M14.5 5.5l3 3"/></symbol><symbol id="ic-save" viewBox="0 0 24 24"><path d="M5 4.5h11L19.5 8v11.5a1 1 0 01-1 1h-13a1 1 0 01-1-1v-14a1 1 0 011-1z"/><path d="M8 4.5v5h7v-5M8 20.5v-6h8v6"/></symbol><symbol id="ic-letters" viewBox="0 0 24 24"><path d="M3 18l4.5-12 4.5 12M4.6 14h5.8"/><path d="M20.5 18v-5.2a3 3 0 00-6 0M20.5 15h-3a1.6 1.6 0 000 3.2h3"/></symbol><symbol id="ic-clipboard" viewBox="0 0 24 24"><rect x="6" y="4.5" width="12" height="16" rx="2"/><path d="M9.5 4.5V3h5v1.5"/><path d="M9.5 10h5M9.5 13.5h5"/></symbol><symbol id="ic-bookopen" viewBox="0 0 24 24"><path d="M12 6.5C10 4.8 7 4.5 4.5 5.5v12c2.5-1 5.5-.7 7.5 1 2-1.7 5-2 7.5-1v-12C17 4.5 14 4.8 12 6.5z"/><path d="M12 6.5v12"/></symbol><symbol id="ic-bolt" viewBox="0 0 24 24"><path d="M13.5 3L6 13.5h5L10.5 21 18 10.5h-5z"/></symbol><symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol><symbol id="ic-searchplus" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4M11 8.5v5M8.5 11h5"/></symbol><symbol id="ic-warning" viewBox="0 0 24 24"><path d="M12 4.5l8.5 15H3.5z"/><path d="M12 9.5v4.2M12 16.4v.6"/></symbol><symbol id="ic-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-10"/></symbol><symbol id="ic-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5a2 2 0 01-2 2H9l-5 3.5V5.5z"/><path d="M8 9.5h8M8 12.8h5"/></symbol><symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.5V12l3.2 2"/></symbol><symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></symbol><symbol id="ic-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8 10V7.5a4 4 0 018 0V10"/></symbol><symbol id="ic-phone" viewBox="0 0 24 24"><path d="M7 3.5h3l1.5 4-2 1.5a11 11 0 005.5 5.5l1.5-2 4 1.5v3a2 2 0 01-2.2 2A16 16 0 015 5.7 2 2 0 017 3.5z"/></symbol><symbol id="ic-camera" viewBox="0 0 24 24"><rect x="3" y="6.5" width="13" height="11" rx="2.5"/><path d="M16 10.5l5-2.5v8l-5-2.5z"/></symbol><symbol id="ic-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M14.8 9.2l-1.6 4.4-4.4 1.6 1.6-4.4z"/></symbol><symbol id="ic-flame" viewBox="0 0 24 24"><path d="M12 21c3.3 0 6-2.4 6-5.6 0-4.3-6-11.4-6-11.4S6 11.1 6 15.4C6 18.6 8.7 21 12 21z"/></symbol><symbol id="ic-trophy" viewBox="0 0 24 24"><path d="M7 4.5h10v4a5 5 0 01-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 002.5 4M17 6h2.5a2.5 2.5 0 01-2.5 4"/><path d="M12 13.5V17M8.5 20h7"/></symbol><symbol id="ic-gift" viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11.5" rx="2"/><path d="M3.5 13.5h17M12 9v11.5"/><path d="M12 9S10.5 4 8 4a2 2 0 000 5zM12 9s1.5-5 4-5a2 2 0 010 5z"/></symbol><symbol id="ic-rocket" viewBox="0 0 24 24"><path d="M12 3c3.5 2 5.5 5.5 5.5 9.5L12 17l-5.5-4.5C6.5 8.5 8.5 5 12 3z"/><circle cx="12" cy="9.5" r="1.6"/><path d="M9 15.5L7 21l3-1.5M15 15.5L17 21l-3-1.5"/></symbol><symbol id="ic-owl" viewBox="0 0 24 24"><path d="M5 9.5a7 7 0 0114 0v4a7 7 0 01-14 0z"/><circle cx="9.5" cy="10.5" r="1.6"/><circle cx="14.5" cy="10.5" r="1.6"/></symbol><symbol id="ic-speech" viewBox="0 0 24 24"><path d="M4 5.5h16v9a2 2 0 01-2 2H10l-6 4V5.5z"/><path d="M8.5 10.5h7"/></symbol><symbol id="ic-scissors" viewBox="0 0 24 24"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.7 8.2L19 18M8.7 15.8L19 6"/></symbol><symbol id="ic-microscope" viewBox="0 0 24 24"><path d="M9 4.5h4v7H9z"/><path d="M11 11.5v3"/><path d="M6.5 19.5h11"/><path d="M8 16.5a6 6 0 008-5"/></symbol><symbol id="ic-ruler" viewBox="0 0 24 24"><rect x="2.5" y="8.5" width="19" height="7" rx="1.5"/><path d="M7 9.8v3M11 9.2v4M15 8.6v3M19 8v4"/></symbol><symbol id="ic-chartline" viewBox="0 0 24 24"><path d="M4 19.5V4.5M4 19.5h15.5"/><path d="M7 15l4-4 3 2.5 5-6"/></symbol><symbol id="ic-swap" viewBox="0 0 24 24"><path d="M4 8.5h13l-3-3M20 15.5H7l3 3"/></symbol><symbol id="ic-arrowleft" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></symbol></svg><script id="tone-merge">
+/* tone merge (group 1): voice-tone estimate ported from Chat-tool. Lazy: runs only on demand. */
+(function(){
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  async function decodeAudioToPCM16k(blob){
+    const arrayBuffer = await blob.arrayBuffer();
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const tmpCtx = new AC();
+    let audioBuffer;
+    try{ audioBuffer = await tmpCtx.decodeAudioData(arrayBuffer.slice(0)); }
+    finally { try{ tmpCtx.close(); }catch(e){} }
+    const targetRate = 16000;
+    const length = Math.max(1, Math.ceil(audioBuffer.duration * targetRate));
+    const offlineCtx = new OfflineAudioContext(1, length, targetRate);
+    const source = offlineCtx.createBufferSource();
+    source.buffer = audioBuffer;
+    source.connect(offlineCtx.destination);
+    source.start(0);
+    const rendered = await offlineCtx.startRendering();
+    return rendered.getChannelData(0);
+  }
+
+  function analyzeVoiceTone(pcm, sr){
+    const frameSize = Math.round(0.032 * sr) || 512;
+    if(!pcm || pcm.length <= frameSize) return { voiced:false, avgRms:0 };
+    const maxFrames = 220;
+    const totalPossible = Math.floor((pcm.length - frameSize) / frameSize) + 1;
+    const step = Math.max(frameSize, Math.floor(pcm.length / Math.min(maxFrames, Math.max(1, totalPossible))));
+    const minLag = Math.max(2, Math.floor(sr / 400));
+    const maxLag = Math.floor(sr / 70);
+    const pitches = [];
+    let rmsSum = 0, rmsCount = 0;
+    for(let start = 0; start + frameSize <= pcm.length; start += step){
+      let sumSq = 0;
+      for(let i = 0; i < frameSize; i++){ const v = pcm[start + i]; sumSq += v * v; }
+      const rms = Math.sqrt(sumSq / frameSize);
+      rmsSum += rms; rmsCount++;
+      if(rms < 0.01) continue;
+      let bestLag = -1, bestVal = 0;
+      for(let lag = minLag; lag <= maxLag && start + lag + frameSize <= pcm.length; lag++){
+        let sum = 0, normA = 0, normB = 0;
+        for(let i = 0; i < frameSize; i++){
+          const a = pcm[start + i], b = pcm[start + i + lag];
+          sum += a * b; normA += a * a; normB += b * b;
+        }
+        const denom = Math.sqrt(normA * normB) || 1e-9;
+        const corr = sum / denom;
+        if(corr > bestVal){ bestVal = corr; bestLag = lag; }
+      }
+      if(bestLag > 0 && bestVal > 0.35) pitches.push(sr / bestLag);
+    }
+    const avgRms = rmsCount ? rmsSum / rmsCount : 0;
+    if(pitches.length < 3) return { voiced:false, avgRms };
+    const avgPitch = pitches.reduce((a,b)=>a+b,0) / pitches.length;
+    const variance = pitches.reduce((a,b)=>a+(b-avgPitch)*(b-avgPitch),0) / pitches.length;
+    return { voiced:true, avgPitch, stdDev:Math.sqrt(variance), avgRms };
+  }
+
+  function describeVoiceLoudness(rms){
+    if(!rms) return '';
+    const db = 20 * Math.log10(rms || 1e-9);
+    if(db > -15) return 'صوت عالي نسبيًا';
+    if(db > -28) return 'صوت متوسط العلو';
+    return 'صوت هادئ/منخفض';
+  }
+
+  function describeVoiceTone(stats){
+    const loudLabel = describeVoiceLoudness(stats && stats.avgRms);
+    if(!stats || !stats.voiced) return { pitchLabel:'مفيش صوت واضح كفاية للتحليل', varLabel:'', loudLabel };
+    let pitchLabel;
+    if(stats.avgPitch < 150) pitchLabel = 'نبرة منخفضة (هادي/عميق)';
+    else if(stats.avgPitch < 220) pitchLabel = 'نبرة متوسطة';
+    else pitchLabel = 'نبرة عالية/حادة';
+    const relVar = stats.avgPitch ? stats.stdDev / stats.avgPitch : 0;
+    let varLabel;
+    if(relVar > 0.28) varLabel = 'متغيرة بشكل واضح';
+    else if(relVar > 0.15) varLabel = 'متغيرة بشكل معتدل';
+    else varLabel = 'شبه ثابتة وهادئة';
+    return { pitchLabel, varLabel, loudLabel, avgPitch: stats.avgPitch };
+  }
+
+  const st=document.createElement('style');
+  st.textContent='#toneBox .love-metric-row{gap:10px;flex-wrap:wrap;align-items:baseline}#toneBox .love-metric-row>span:first-child{font-weight:600;flex:0 0 auto}#toneBox .love-metric-row>span:last-child{text-align:left;flex:1 1 auto}';
+  document.head.appendChild(st);
+
+  const AUD=/\.(opus|ogg|m4a|mp3)$/i;
+  function toneKey(){
+    try{ return 'wa-viewer-tone2-'+(window.__trCore?window.__trCore.chatId():'x'); }catch(e){ return 'wa-viewer-tone2-x'; }
+  }
+  function loadTone(){ try{ const o=JSON.parse(safeLS.getItem(toneKey())||'{}'); return (o&&typeof o==='object')?o:{}; }catch(e){ return {}; } }
+  function saveTone(o){ try{ safeLS.setItem(toneKey(), JSON.stringify(o)); }catch(e){} }
+
+  function audioMsgs(){
+    const out=[];
+    try{
+      (allMessages||[]).forEach(m=>{
+        if(m.system||!m.sender) return;
+        let name=null;
+        try{ name=extractAttachment(m.content||''); }catch(e){}
+        if(!name){ const mm=(m.content||'').match(/(PTT|AUD)-[\w-]+\.\w+/i); if(mm) name=mm[0]; }
+        if(!name) return;
+        const k=String(name).toLowerCase();
+        if(!AUD.test(k)) return;
+        if(!mediaBlobs||!mediaBlobs[k]) return;
+        out.push({m, key:k});
+      });
+    }catch(e){}
+    return out;
+  }
+
+  function toneRows(){
+    const cache=loadTone(), msgs=audioMsgs();
+    const senders=(allMessages&&allMessages.senders)||[];
+    const per={}; senders.forEach(s=>per[s]=[]);
+    msgs.forEach(x=>{ const st=cache[x.key]; if(st&&st.voiced&&per[x.m.sender]) per[x.m.sender].push(st); });
+    const rows=senders.map(s=>{
+      const arr=per[s]||[];
+      if(!arr.length) return '<div class="love-metric-row"><span>'+esc(s)+'</span><span>مفيش ريكوردات متحللة</span></div>';
+      const avgPitch=arr.reduce((a,x)=>a+x.avgPitch,0)/arr.length;
+      const avgStd=arr.reduce((a,x)=>a+(x.stdDev||0),0)/arr.length;
+      const avgRms=arr.reduce((a,x)=>a+(x.avgRms||0),0)/arr.length;
+      const t=describeVoiceTone({voiced:true,avgPitch,stdDev:avgStd,avgRms});
+      return '<div class="love-metric-row"><span>'+esc(s)+'</span><span>'+esc(t.pitchLabel)+' · '+esc(t.loudLabel)+' ('+arr.length+' ريكورد)</span></div>';
+    }).join('');
+    return {rows, msgs, cache, pending: msgs.filter(x=>!cache[x.key]).length};
+  }
+
+  function paintSection(){
+    const body=$('loveBody'); if(!body) return;
+    let box=$('toneBox');
+    if(!box){ box=document.createElement('div'); box.id='toneBox'; body.appendChild(box); }
+    const r=toneRows();
+    box.innerHTML='<div class="stat-section-title">نبرة الصوت في الريكوردات (تقديرية)</div>'+
+      (r.msgs.length? r.rows : '<div class="love-empty">مفيش ريكوردات في المحادثة دي.</div>')+
+      '<div class="turning-point-row" style="border:none;padding-top:4px;">تقدير تقريبي لتردد وعلو الصوت، مش تحليل مشاعر علمي.'+
+      (r.pending? ' فيه '+r.pending+' ريكورد لسه ما اتحللش.' : '')+'</div>'+
+      (r.msgs.length? '<div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" class="ex-b" id="toneRun">'+(r.pending?'حلّل نبرة الريكوردات':'إعادة التحليل')+'</button><span id="toneProg" style="font-size:12px;opacity:.8"></span></div>' : '');
+    const btn=$('toneRun');
+    if(btn) btn.onclick=()=>runAnalysis();
+  }
+
+  async function runAnalysis(){
+    const btn=$('toneRun'); if(!btn||btn.disabled) return;
+    const startKey=toneKey();
+    const r=toneRows();
+    const cache=r.cache; let done=0, failed=0;
+    btn.disabled=true;
+    for(const x of r.msgs){
+      if(toneKey()!==startKey){ failed=-1; break; }
+      if(cache[x.key]){ done++; continue; }
+      const prog=$('toneProg'); if(prog) prog.textContent='بيحلل '+(done+1)+' من '+r.msgs.length+'...';
+      try{
+        const pcm=await decodeAudioToPCM16k(mediaBlobs[x.key]);
+        cache[x.key]=analyzeVoiceTone(pcm,16000);
+        saveTone(cache);
+      }catch(e){ failed++; }
+      done++;
+      await new Promise(z=>setTimeout(z,0));
+    }
+    paintSection();
+    decorateBadges();
+    const prog=$('toneProg');
+    if(prog){
+      if(failed===-1) prog.textContent='الشات اتغيّر، النتايج اتحفظت للشات القديم.';
+      else if(failed) prog.textContent='خلص '+done+' — فشل '+failed+'.';
+      else prog.textContent='خلص '+done+' ريكورد.';
+    }
+  }
+
+  function keyOfSrc(src){
+    try{ for(const k in mediaMap){ if(mediaMap[k]===src) return k; } }catch(e){}
+    return null;
+  }
+  function decorateBadges(){
+    const box=$('messages'); if(!box) return;
+    const cache=loadTone();
+    box.querySelectorAll('.audio-wrap').forEach(w=>{
+      if(w.dataset.tone) return;
+      const au=w.querySelector('audio'); if(!au) return;
+      const key=keyOfSrc(au.getAttribute('src')); if(!key) return;
+      const st=cache[key]; if(!st) return;
+      w.dataset.tone='1';
+      const t=describeVoiceTone(st);
+      const s=document.createElement('span');
+      s.className='tone-badge';
+      s.style.cssText='flex:0 0 100%;width:100%;box-sizing:border-box;font-size:12px;margin-top:2px;opacity:.85';
+      s.textContent=t.pitchLabel+(t.loudLabel?' · '+t.loudLabel:'');
+      w.appendChild(s);
+    });
+  }
+
+  const mo=new MutationObserver(()=>{ clearTimeout(mo._t); mo._t=setTimeout(decorateBadges,180); });
+  const mb=$('messages'); if(mb) mo.observe(mb,{childList:true,subtree:true});
+
+  const origRender = window.renderLoveAnalysis;
+  if(typeof origRender==='function'){
+    window.renderLoveAnalysis = function(){ const out=origRender.apply(this,arguments); try{ paintSection(); decorateBadges(); }catch(e){} return out; };
+  }
+  window.__tone={paintSection,runAnalysis,decorateBadges,analyzeVoiceTone,describeVoiceTone};
+})();
+</script>
+
+</body>
 <style id="ui-fix-2">.bubble{display:flex;flex-direction:column;align-items:flex-start}.bubble>.meta{order:9;align-self:flex-end;margin-top:1px;font-size:11px;line-height:1;opacity:.65}.filter-bar{overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none}.filter-bar::-webkit-scrollbar{display:none}.filter-bar>input{flex:1 1 150px;min-width:110px}.filter-bar>select,.filter-bar>button{flex:0 0 auto}</style>       </html>
 
 

@@ -1370,7 +1370,20 @@ exportMergedBtn.addEventListener('click', async ()=>{
     };
     const jsonStr = JSON.stringify(payload).replace(/<\/script>/g, '<\\/script>');
     const injected = `<script>window.__EMBEDDED_CHAT__ = ${jsonStr};<\/script>\n` + MS_TAG;
-    const finalHtml = PRISTINE_HTML.replace(MS_TAG, injected);
+    let baseHtml = PRISTINE_HTML;
+    try{
+      let src = await fetch(location.href, {cache:'no-store'}).then(r=>r.ok?r.text():null).catch(()=>null);
+      if(src){
+        const msIdx = src.indexOf(MS_TAG);
+        const injIdx = msIdx > 0 ? src.lastIndexOf('<script>window.__EMBEDDED_CHAT__', msIdx) : -1;
+        if(injIdx >= 0){
+          const endIdx = src.indexOf('</scr' + 'ipt>', injIdx);
+          if(endIdx > 0 && endIdx < msIdx) src = src.slice(0, injIdx) + src.slice(endIdx + 9);
+        }
+        if(src.indexOf(MS_TAG) !== -1 && src.indexOf('</body>') !== -1) baseHtml = src;
+      }
+    }catch(e){}
+    const finalHtml = baseHtml.replace(MS_TAG, () => injected);
     const blob = new Blob([finalHtml], {type:'text/html'});
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -2974,14 +2987,14 @@ function renderMessages(){
     return;
   }
   if(list.length === 0){
-    const empty = document.createElement('div');
-    empty.className = 'no-results';
+    const empty = document.createElement('div');    empty.className = 'no-results';
     empty.innerHTML = '<svg class="ic"><use href="#ic-search"/></svg> مفيش رسايل مطابقة للبحث/الفلتر ده.';
     messagesEl.appendChild(empty);
     return;
   }
 
-  const flatView = showStarredOnly || !!q || !!dateRange || !!senderFilterValue || advActive;  const headAnchored = flatView || viewFromStart;
+  const flatView = showStarredOnly || !!q || !!dateRange || !!senderFilterValue || advActive;
+  const headAnchored = flatView || viewFromStart;
   lastListLength = list.length;
   let lastDate = null;
 

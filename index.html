@@ -2987,9 +2987,9 @@ function renderMessages(){
     return;
   }
   if(list.length === 0){
-    const empty = document.createElement('div');    empty.className = 'no-results';
-    empty.innerHTML = '<svg class="ic"><use href="#ic-search"/></svg> مفيش رسايل مطابقة للبحث/الفلتر ده.';
-    messagesEl.appendChild(empty);
+    const empty = document.createElement('div');
+    empty.className = 'no-results';
+    empty.innerHTML = '<svg class="ic"><use href="#ic-search"/></svg> مفيش رسايل مطابقة للبحث/الفلتر ده.';    messagesEl.appendChild(empty);
     return;
   }
 
@@ -4452,6 +4452,12 @@ function museImportLS(inp){var f=inp.files[0];if(!f)return;if(f.size>2000000){mu
 
   const mo=new MutationObserver(()=>{ clearTimeout(mo._t); mo._t=setTimeout(decorateBadges,180); });
   const mb=$('messages'); if(mb) mo.observe(mb,{childList:true,subtree:true});
+  function scheduleBadges(){ [300,1000,2200].forEach(ms=>setTimeout(decorateBadges,ms)); }
+  try{
+    const fi=$('fileInput'); if(fi) fi.addEventListener('change', scheduleBadges);
+    if(window.addEventListener) window.addEventListener('load', scheduleBadges);
+  }catch(e){}
+  scheduleBadges();
 
   const origRender = window.renderLoveAnalysis;
   if(typeof origRender==='function'){

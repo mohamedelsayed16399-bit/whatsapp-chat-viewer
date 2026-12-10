@@ -921,43 +921,43 @@ button,[role="button"],input[type="button"],input[type="submit"],input[type="res
 
   <div id="uploadScreen" class="upload-screen">
     <div>
-      <div class="icon" style="font-size:38px;">💬</div>
+      <div class="icon"><svg class="ic"><use href="#ic-chat"/></svg></div>
       <h1>عارض شات واتساب</h1>
       <p>ارفع ملف التصدير (.txt أو .zip اللي فيه الميديا) اللي طلعته من واتساب، وهيتعرض هنا بشكل شبيه بالمحادثة الأصلية.</p>
     </div>
     <label class="drop" id="dropZone">
       <input type="file" id="fileInput" accept=".txt,.zip"/>
-      <div class="label">📂 اختر الملف أو اسحبه هنا</div>
+      <div class="label"><svg class="ic"><use href="#ic-folder"/></svg> اختر الملف أو اسحبه هنا</div>
       <div class="sub">يدعم ملفات .txt و .zip</div>
     </label>
-    <button type="button" id="demoBtn" class="demo-btn">✨ جرّب بشات تجريبي (من غير ما ترفع حاجة)</button>
+    <button type="button" id="demoBtn" class="demo-btn"><svg class="ic"><use href="#ic-sparkle"/></svg> جرّب بشات تجريبي (من غير ما ترفع حاجة)</button>
     <div id="loadingState" class="loading-state" style="display:none;">
       <div class="spinner"></div>
       <div class="label" id="loadingLabel">⏳ بيتم تجهيز الملف...</div>
       <div class="sub" id="loadingSub">من فضلك متقفلش الصفحة</div>
     </div>
     <div id="errorBox"></div>
-    <p style="font-size:11.5px; color:#8a9a94; max-width:300px; line-height:1.6;">🔒 كل حاجة بتتم جوه المتصفح بتاعك بس — الملف مش بيتبعت لأي سيرفر، وده يفضل صح حتى لو الملف اتبعت لحد تاني يفتحه بنفسه.</p>
+    <p style="font-size:11.5px; color:#8a9a94; max-width:300px; line-height:1.6;"><svg class="ic"><use href="#ic-lock"/></svg> كل حاجة بتتم جوه المتصفح بتاعك بس — الملف مش بيتبعت لأي سيرفر، وده يفضل صح حتى لو الملف اتبعت لحد تاني يفتحه بنفسه.</p>
   </div>
 
   <div id="chatScreen" style="display:none; flex:1; flex-direction:column; min-height:100vh;">
     <header>
-      <div class="avatar">💬</div>
+      <div class="avatar"><svg class="ic"><use href="#ic-chat"/></svg></div>
       <div class="info">
         <b id="chatTitle">المحادثة</b>
         <span id="chatSub"></span>
       </div>
-      <button class="theme-toggle" id="privacyToggle" title="وضع الخصوصية: تغبيش الرسايل (اضغط على رسالة لإظهارها)">🙈</button>
-      <button class="theme-toggle" id="themeToggle" title="تبديل الوضع الليلي">🌙</button>
+      <button class="theme-toggle" id="privacyToggle" title="وضع الخصوصية: تغبيش الرسايل (اضغط على رسالة لإظهارها)"><svg class="ic"><use href="#ic-eyeoff"/></svg></button>
+      <button class="theme-toggle" id="themeToggle" title="تبديل الوضع الليلي"><svg class="ic"><use href="#ic-moon"/></svg></button>
       <button class="settings-toggle" id="settingsToggle" title="إعدادات المظهر">⚙️</button>
     </header>
     <div class="filter-bar">
-      <input type="text" id="searchInput" placeholder="🔍 دور في الرسايل... أو اكتب امبارح / الأسبوع اللي فات"/>
+      <input type="text" id="searchInput" placeholder="<svg class="ic"><use href="#ic-search"/></svg> دور في الرسايل... أو اكتب امبارح / الأسبوع اللي فات"/>
       <select id="senderFilter">
         <option value="">كل الأشخاص</option>
       </select>
       <select id="dateJump" title="روح لتاريخ معيّن">
-        <option value="">📅 التاريخ</option>
+        <option value=""><svg class="ic"><use href="#ic-calendar"/></svg> التاريخ</option>
       </select>
       <button type="button" class="filter-toggle-btn" id="advToggleBtn" title="فلاتر إضافية">🔧</button>
     </div>
@@ -972,12 +972,12 @@ button,[role="button"],input[type="button"],input[type="submit"],input[type="res
       </div>
       <select id="typeFilter" title="فلترة حسب نوع الرسالة">
         <option value="">كل الأنواع</option>
-        <option value="image">🖼️ صور بس</option>
-        <option value="video">🎬 فيديو بس</option>
-        <option value="audio">🎙️ صوت بس</option>
-        <option value="link">🔗 روابط بس</option>
+        <option value="image"><svg class="ic"><use href="#ic-image"/></svg> صور بس</option>
+        <option value="video"><svg class="ic"><use href="#ic-film"/></svg> فيديو بس</option>
+        <option value="audio"><svg class="ic"><use href="#ic-mic"/></svg> صوت بس</option>
+        <option value="link"><svg class="ic"><use href="#ic-link"/></svg> روابط بس</option>
       </select>
-      <button type="button" class="clear-adv" id="clearAdvBtn">✕ مسح الفلاتر</button>
+      <button type="button" class="clear-adv" id="clearAdvBtn"><svg class="ic"><use href="#ic-close"/></svg> مسح الفلاتر</button>
     </div>
     <div id="searchCount" class="search-count"></div>
     <div class="messages" id="messages"></div>
@@ -986,28 +986,28 @@ button,[role="button"],input[type="button"],input[type="submit"],input[type="res
       <span id="msgCount"></span>
       <button id="jumpFirstBtn" title="روح لأول رسالة">⏫ أول رسالة</button>
       <button id="jumpLastBtn" title="روح لآخر رسالة">⏬ آخر رسالة</button>
-      <button id="statsBtn">📊 إحصائيات</button>
-      <button id="loveBtn">💞 تحليل الاهتمام والعلاقة</button>
-      <button id="galleryBtn">🖼️ الصور</button>
-      <button id="starredBtn">⭐ الرسايل المميزة</button>
-      <button id="exportBtn">⬇ تصدير المميزة</button>
-      <button id="exportMediaBtn">🗂️ تحميل الميديا</button>
-      <button id="exportMergedBtn">📦 نسخة متكاملة</button>
-      <button id="pdfBtn">⬇ تنزيل PDF</button>
-      <button id="exportResultsBtn" title="يصدّر الرسايل المعروضة حاليا (بعد البحث والفلاتر) كملف CSV">📄 تصدير النتائج CSV</button>
-      <button id="printBtn">🖨️ طباعة</button>
-      <button id="resetBtn">↩ رفع ملف تاني</button>
+      <button id="statsBtn"><svg class="ic"><use href="#ic-chart"/></svg> إحصائيات</button>
+      <button id="loveBtn"><svg class="ic"><use href="#ic-heart"/></svg> تحليل الاهتمام والعلاقة</button>
+      <button id="galleryBtn"><svg class="ic"><use href="#ic-image"/></svg> الصور</button>
+      <button id="starredBtn"><svg class="ic"><use href="#ic-star"/></svg> الرسايل المميزة</button>
+      <button id="exportBtn"><svg class="ic"><use href="#ic-download"/></svg> تصدير المميزة</button>
+      <button id="exportMediaBtn"><svg class="ic"><use href="#ic-folder"/></svg> تحميل الميديا</button>
+      <button id="exportMergedBtn"><svg class="ic"><use href="#ic-package"/></svg> نسخة متكاملة</button>
+      <button id="pdfBtn"><svg class="ic"><use href="#ic-download"/></svg> تنزيل PDF</button>
+      <button id="exportResultsBtn" title="يصدّر الرسايل المعروضة حاليا (بعد البحث والفلاتر) كملف CSV"><svg class="ic"><use href="#ic-doc"/></svg> تصدير النتائج CSV</button>
+      <button id="printBtn"><svg class="ic"><use href="#ic-printer"/></svg> طباعة</button>
+      <button id="resetBtn"><svg class="ic"><use href="#ic-undo"/></svg> رفع ملف تاني</button>
     </div>
   </div>
 
   <div id="statsOverlay" class="stats-overlay" style="display:none;">
     <div class="stats-card">
       <div class="stats-header">
-        <b>📊 إحصائيات المحادثة</b>
+        <b><svg class="ic"><use href="#ic-chart"/></svg> إحصائيات المحادثة</b>
         <div>
-          <button id="exportStatsImgBtn" title="تصدير كصورة">📤</button>
-          <button id="exportStatsPdfBtn" title="تصدير ملخص PDF">📕</button>
-          <button id="closeStatsBtn">✕</button>
+          <button id="exportStatsImgBtn" title="تصدير كصورة"><svg class="ic"><use href="#ic-share"/></svg></button>
+          <button id="exportStatsPdfBtn" title="تصدير ملخص PDF"><svg class="ic"><use href="#ic-book"/></svg></button>
+          <button id="closeStatsBtn"><svg class="ic"><use href="#ic-close"/></svg></button>
         </div>
       </div>
       <div id="statsBody"></div>
@@ -1017,10 +1017,10 @@ button,[role="button"],input[type="button"],input[type="submit"],input[type="res
   <div id="loveOverlay" class="stats-overlay" style="display:none;">
     <div class="stats-card">
       <div class="stats-header">
-        <b>💞 تحليل الاهتمام والعلاقة</b>
+        <b><svg class="ic"><use href="#ic-heart"/></svg> تحليل الاهتمام والعلاقة</b>
         <div>
-          <button id="exportLoveImgBtn" title="تصدير كصورة">📤</button>
-          <button id="closeLoveBtn">✕</button>
+          <button id="exportLoveImgBtn" title="تصدير كصورة"><svg class="ic"><use href="#ic-share"/></svg></button>
+          <button id="closeLoveBtn"><svg class="ic"><use href="#ic-close"/></svg></button>
         </div>
       </div>
       <div id="loveBody"></div>
@@ -1030,28 +1030,28 @@ button,[role="button"],input[type="button"],input[type="submit"],input[type="res
   <div id="galleryOverlay" class="gallery-overlay" style="display:none;">
     <div class="gallery-card">
       <div class="stats-header">
-        <b>🖼️ ميديا المحادثة</b>
-        <button id="closeGalleryBtn">✕</button>
+        <b><svg class="ic"><use href="#ic-image"/></svg> ميديا المحادثة</b>
+        <button id="closeGalleryBtn"><svg class="ic"><use href="#ic-close"/></svg></button>
       </div>
       <div class="gallery-tabs" id="galleryTabs">
-        <div class="gallery-tab active" data-type="image">🖼️ صور</div>
-        <div class="gallery-tab" data-type="video">🎬 فيديو</div>
-        <div class="gallery-tab" data-type="audio">🎙️ صوت</div>
+        <div class="gallery-tab active" data-type="image"><svg class="ic"><use href="#ic-image"/></svg> صور</div>
+        <div class="gallery-tab" data-type="video"><svg class="ic"><use href="#ic-film"/></svg> فيديو</div>
+        <div class="gallery-tab" data-type="audio"><svg class="ic"><use href="#ic-mic"/></svg> صوت</div>
       </div>
       <div id="galleryGrid" class="gallery-grid"></div>
     </div>
   </div>
 
   <div id="lightbox" class="lightbox" style="display:none;">
-    <button id="closeLightboxBtn" class="lightbox-close">✕</button>
+    <button id="closeLightboxBtn" class="lightbox-close"><svg class="ic"><use href="#ic-close"/></svg></button>
     <img id="lightboxImg" src="" alt="صورة مكبّرة"/>
   </div>
 
   <div id="settingsOverlay" class="stats-overlay" style="display:none;">
     <div class="settings-card">
       <div class="stats-header">
-        <b>⚙️ إعدادات المظهر</b>
-        <button id="closeSettingsBtn">✕</button>
+        <b><svg class="ic"><use href="#ic-gear"/></svg> إعدادات المظهر</b>
+        <button id="closeSettingsBtn"><svg class="ic"><use href="#ic-close"/></svg></button>
       </div>
       <div class="settings-section">
         <span class="settings-label">لون الفقاعات الصادرة</span>
@@ -1075,9 +1075,9 @@ button,[role="button"],input[type="button"],input[type="submit"],input[type="res
       <div class="settings-section">
         <span class="settings-label">نسخة احتياطية للرسايل المميزة</span>
         <div class="font-options">
-          <div class="font-option" id="exportStarredBackupBtn">💾 تصدير</div>
+          <div class="font-option" id="exportStarredBackupBtn"><svg class="ic"><use href="#ic-save"/></svg> تصدير</div>
           <label class="font-option" id="importStarredBackupLabel" style="margin:0;">
-            📥 استيراد
+            <svg class="ic"><use href="#ic-inbox"/></svg> استيراد
             <input type="file" id="importStarredBackupInput" accept=".json" style="display:none;"/>
           </label>
         </div>
@@ -1173,7 +1173,7 @@ dateJump.addEventListener('change', ()=>{
     dateToInput.value = '';
     typeFilter.value = '';
     starredBtn.classList.remove('active');
-    starredBtn.textContent = '⭐ الرسايل المميزة';
+    starredBtn.textContent = '<svg class="ic"><use href="#ic-star"/></svg> الرسايل المميزة';
     renderMessages();
   }
   requestAnimationFrame(()=>{
@@ -1256,7 +1256,7 @@ function checkEncodingIssues(text){
   const sample = text.slice(0, 20000);
   const badChars = (sample.match(/\uFFFD/g) || []).length;
   if(sample.length > 200 && badChars / sample.length > 0.01){
-    showTempFileNotice('⚠️ الملف مش شكله UTF-8 سليم — بعض الحروف العربية ممكن تظهر مشوّهة. جرب تفتح الملف بمحرر نصوص وتحفظه بترميز UTF-8 قبل الرفع.');
+    showTempFileNotice('<svg class="ic"><use href="#ic-warning"/></svg> الملف مش شكله UTF-8 سليم — بعض الحروف العربية ممكن تظهر مشوّهة. جرب تفتح الملف بمحرر نصوص وتحفظه بترميز UTF-8 قبل الرفع.');
   }
 }
 
@@ -1268,7 +1268,7 @@ function showTempFileNotice(msg){
 starredBtn.addEventListener('click', ()=>{
   showStarredOnly = !showStarredOnly;
   starredBtn.classList.toggle('active', showStarredOnly);
-  starredBtn.textContent = showStarredOnly ? '⭐ كل الرسايل' : '⭐ الرسايل المميزة';
+  starredBtn.textContent = showStarredOnly ? '<svg class="ic"><use href="#ic-star"/></svg> كل الرسايل' : '<svg class="ic"><use href="#ic-star"/></svg> الرسايل المميزة';
   currentPage = 1;
   viewFromStart = false;
   renderMessages();
@@ -1452,11 +1452,11 @@ const savedTheme = safeLS.getItem('wa-viewer-theme');
 const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
 if(savedTheme === 'dark' || (!savedTheme && prefersDark)){
   document.body.classList.add('dark');
-  themeToggle.textContent = '☀️';
+  themeToggle.textContent = '<svg class="ic"><use href="#ic-sun"/></svg>';
 }
 themeToggle.addEventListener('click', ()=>{
   const isDark = document.body.classList.toggle('dark');
-  themeToggle.textContent = isDark ? '☀️' : '🌙';
+  themeToggle.textContent = isDark ? '<svg class="ic"><use href="#ic-sun"/></svg>' : '<svg class="ic"><use href="#ic-moon"/></svg>';
   try{ safeLS.setItem('wa-viewer-theme', isDark ? 'dark' : 'light'); }catch(e){}
 });
 
@@ -1549,7 +1549,7 @@ dateFormatOptions.addEventListener('click', (e)=>{
       m.timestamp = combineDateTime(m.dateObj, parseWaTime(m.time));
     });
     const uniqueDates = [...new Set(allMessages.map(m=>m.date))];
-    dateJump.innerHTML = '<option value="">📅 التاريخ</option>' +
+    dateJump.innerHTML = '<option value=""><svg class="ic"><use href="#ic-calendar"/></svg> التاريخ</option>' +
       uniqueDates.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
     renderMessages();
   }
@@ -1629,7 +1629,7 @@ function jumpToMessage(id){
   senderFilterValue = '';
   senderFilter.value = '';
   starredBtn.classList.remove('active');
-  starredBtn.textContent = '⭐ الرسايل المميزة';
+  starredBtn.textContent = '<svg class="ic"><use href="#ic-star"/></svg> الرسايل المميزة';
   renderMessages();
   requestAnimationFrame(()=>{
     const target = messagesEl.querySelector(`[data-msg-id="${id}"]`);
@@ -1665,7 +1665,7 @@ function renderGallery(){
     } else {
       el = document.createElement('div');
       el.className = 'gallery-audio-thumb';
-      el.textContent = '🎙️';
+      el.innerHTML = '<svg class="ic"><use href="#ic-mic"/></svg>';
     }
     el.addEventListener('click', ()=> jumpToMessage(m.id));
     galleryGrid.appendChild(el);
@@ -1847,9 +1847,9 @@ function renderStats(){
   if(callStats){
     callSection = `
     <div class="stat-section-title">المكالمات</div>
-    <div class="stat-row"><span>📞 مكالمات صوتية</span><b>${callStats.voice}</b></div>
-    <div class="stat-row"><span>📹 مكالمات فيديو</span><b>${callStats.video}</b></div>
-    <div class="stat-row"><span>❌ مكالمات فايتة</span><b>${callStats.missed}</b></div>
+    <div class="stat-row"><span><svg class="ic"><use href="#ic-phone"/></svg> مكالمات صوتية</span><b>${callStats.voice}</b></div>
+    <div class="stat-row"><span><svg class="ic"><use href="#ic-camera"/></svg> مكالمات فيديو</span><b>${callStats.video}</b></div>
+    <div class="stat-row"><span><svg class="ic"><use href="#ic-close"/></svg> مكالمات فايتة</span><b>${callStats.missed}</b></div>
     ${callStats.avgDurationMs ? `<div class="stat-row"><span>متوسط مدة المكالمة</span><b>${formatDuration(callStats.avgDurationMs)}</b></div>` : ''}`;
   }
 
@@ -1880,9 +1880,9 @@ function renderStats(){
     <div class="stat-row"><span>أكتر ساعة فيها رسايل</span><b>${busiestHourLabel}</b></div>
     ${replySection}
     <div class="stat-section-title">الوسائط</div>
-    <div class="stat-row"><span>🖼️ صور</span><b>${imgCount}</b></div>
-    <div class="stat-row"><span>🎬 فيديوهات</span><b>${vidCount}</b></div>
-    <div class="stat-row"><span>🎙️ رسايل صوتية</span><b>${audioCount}</b></div>
+    <div class="stat-row"><span><svg class="ic"><use href="#ic-image"/></svg> صور</span><b>${imgCount}</b></div>
+    <div class="stat-row"><span><svg class="ic"><use href="#ic-film"/></svg> فيديوهات</span><b>${vidCount}</b></div>
+    <div class="stat-row"><span><svg class="ic"><use href="#ic-mic"/></svg> رسايل صوتية</span><b>${audioCount}</b></div>
     ${callSection}
 
     <div class="stat-section-title">أكتر 5 إيموجي</div>
@@ -2436,7 +2436,7 @@ function renderLoveAnalysis(){
   const turningRows = turningPoints.length
     ? turningPoints.map(p=>{
         const dateStr = p.date.toLocaleDateString('ar-EG', {day:'numeric', month:'short'});
-        const arrow = p.direction === 'up' ? '📈 زيادة' : '📉 هبوط';
+        const arrow = p.direction === 'up' ? '<svg class="ic"><use href="#ic-chartline"/></svg> زيادة' : '📉 هبوط';
         return `<div class="turning-point-row">${arrow} حوالي ${dateStr} — من ${p.from} لـ ${p.to} رسالة في الأسبوع (${p.pct}٪)</div>`;
       }).join('')
     : `<div class="turning-point-row">مفيش قفزات أو هبوط ملحوظ في معدل الرسايل — النشاط شبه ثابت.</div>`;
@@ -2825,7 +2825,7 @@ function renderChat(text){
 
   showStarredOnly = false;
   starredBtn.classList.remove('active');
-  starredBtn.textContent = '⭐ الرسايل المميزة';
+  starredBtn.textContent = '<svg class="ic"><use href="#ic-star"/></svg> الرسايل المميزة';
   searchQuery = '';
   searchInput.value = '';
   senderFilterValue = '';
@@ -2845,8 +2845,7 @@ function renderChat(text){
     senders.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
 
   const uniqueDates = [...new Set(messages.map(m=>m.date))];
-  dateJump.innerHTML = '<option value="">📅 التاريخ</option>' +
-    uniqueDates.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
+  dateJump.innerHTML = '<option value=""><svg class="ic"><use href="#ic-calendar"/></svg> التاريخ</option>' +    uniqueDates.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
 
   uploadScreen.style.display = 'none';
   chatScreen.style.display = 'flex';
@@ -2952,14 +2951,14 @@ function renderMessages(){
   if(showStarredOnly && list.length === 0 && !q && !dateRange && !senderFilterValue && !advActive){
     const empty = document.createElement('div');
     empty.className = 'empty-starred';
-    empty.textContent = '⭐ لسه مفيش رسايل متحفظة كمميزة. دوس على النجمة اللي فوق أي رسالة عشان تحفظها هنا.';
+    empty.textContent = '<svg class="ic"><use href="#ic-star"/></svg> لسه مفيش رسايل متحفظة كمميزة. دوس على النجمة اللي فوق أي رسالة عشان تحفظها هنا.';
     messagesEl.appendChild(empty);
     return;
   }
   if(list.length === 0){
     const empty = document.createElement('div');
     empty.className = 'no-results';
-    empty.textContent = '🔍 مفيش رسايل مطابقة للبحث/الفلتر ده.';
+    empty.textContent = '<svg class="ic"><use href="#ic-search"/></svg> مفيش رسايل مطابقة للبحث/الفلتر ده.';
     messagesEl.appendChild(empty);
     return;
   }
@@ -3249,7 +3248,7 @@ function hydrateFromEmbedded(data){
   senderFilter.innerHTML = '<option value="">كل الأشخاص</option>' +
     (data.senders || []).map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
   const uniqueDates = [...new Set(data.messages.map(m=>m.date))];
-  dateJump.innerHTML = '<option value="">📅 التاريخ</option>' +
+  dateJump.innerHTML = '<option value=""><svg class="ic"><use href="#ic-calendar"/></svg> التاريخ</option>' +
     uniqueDates.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
 
   uploadScreen.style.display = 'none';
@@ -3590,7 +3589,7 @@ function hydrateFromEmbedded(data){
     if(allN.length>2){
       cards.push({bg:g(),e:'👥',t:'ترتيب الجروب (حسب الرسايل)',big:esc(allN[0]),s:allN.length+' مشارك، والأول كتب '+Math.round(a.per[allN[0]].msgs/a.n*100)+'% من الكلام',rows:allN.slice(0,6).map(n=>[n,fmtN(a.per[n].msgs)])});
       const lf=allN.slice().sort((x,y)=>a.per[y].laugh-a.per[x].laugh)[0],ni=allN.slice().sort((x,y)=>a.per[y].late-a.per[x].late)[0],st=allN.slice().sort((x,y)=>a.per[y].starts-a.per[x].starts)[0];
-      cards.push({bg:g(),e:'🎖️',t:'جوايز الجروب',big:'',s:'',rows:[['😂 ملك الضحك: '+lf,fmtN(a.per[lf].laugh)],['🦉 بومة الجروب: '+ni,fmtN(a.per[ni].late)+' رسالة بعد 12'],['🚀 بيفتح الكلام: '+st,fmtN(a.per[st].starts)+' مرة']]});
+      cards.push({bg:g(),e:'🎖️',t:'جوايز الجروب',big:'',s:'',rows:[['😂 ملك الضحك: '+lf,fmtN(a.per[lf].laugh)],['<svg class="ic"><use href="#ic-owl"/></svg> بومة الجروب: '+ni,fmtN(a.per[ni].late)+' رسالة بعد 12'],['<svg class="ic"><use href="#ic-rocket"/></svg> بيفتح الكلام: '+st,fmtN(a.per[st].starts)+' مرة']]});
     }
     if(B){
       const tot=pa.msgs+pb.msgs; const top=pa.msgs>=pb.msgs?A:B; const pct=Math.round(Math.max(pa.msgs,pb.msgs)/tot*100);
@@ -3645,11 +3644,11 @@ function hydrateFromEmbedded(data){
   let cards=[],ci=0;
   function show(){
     const c=cards[ci],el=$('wrCard');el.style.background=c.bg;
-    el.innerHTML='<div class="wr-bars">'+cards.map((_,i)=>'<i class="'+(i<=ci?'on':'')+'"></i>').join('')+'</div><button class="wr-x" id="wrClose">✕</button><div class="wr-tap" style="left:0" data-d="1"></div><div class="wr-tap" style="right:0" data-d="-1"></div>'+
+    el.innerHTML='<div class="wr-bars">'+cards.map((_,i)=>'<i class="'+(i<=ci?'on':'')+'"></i>').join('')+'</div><button class="wr-x" id="wrClose"><svg class="ic"><use href="#ic-close"/></svg></button><div class="wr-tap" style="left:0" data-d="1"></div><div class="wr-tap" style="right:0" data-d="-1"></div>'+
       '<div class="wr-emoji">'+esc(c.e)+'</div><div class="wr-t">'+c.t+'</div>'+(c.big?'<div class="wr-big">'+c.big+'</div>':'')+
       (c.cloud?'<div class="wr-cloud">'+c.cloud.map(([w,s],i)=>'<span style="font-size:'+s+'px;font-weight:700;opacity:'+(0.65+0.35*s/38)+'">'+esc(w)+'</span>').join('')+'</div>':'')+
       (c.s?'<div class="wr-s">'+c.s+'</div>':'')+(c.rows?'<div class="wr-rows">'+c.rows.map(r=>'<div class="wr-row"><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>').join('')+'</div>':'')+
-      '<div class="wr-nav"><button id="wrPrev">▶ السابق</button><button id="wrSave">📥 صورة</button><button id="wrAll">📦 كل الصور</button><button id="wrNext">التالي ◀</button></div>';
+      '<div class="wr-nav"><button id="wrPrev">▶ السابق</button><button id="wrSave"><svg class="ic"><use href="#ic-inbox"/></svg> صورة</button><button id="wrAll"><svg class="ic"><use href="#ic-package"/></svg> كل الصور</button><button id="wrNext">التالي ◀</button></div>';
     $('wrClose').onclick=()=>{ov.style.display='none';};
     $('wrPrev').onclick=()=>go(-1);$('wrNext').onclick=()=>go(1);
     el.querySelectorAll('.wr-tap').forEach(t=>t.onclick=()=>go(+t.dataset.d));
@@ -3700,7 +3699,7 @@ function hydrateFromEmbedded(data){
   /* ---- buttons ---- */
   const anchor=$('statsBtn');
   if(anchor){
-    [['wrappedBtn','🎁 ملخص الشات (Wrapped)',openWrapped],['otdBtn','🕰️ في مثل النهاردة',openOTD],['anonBtn','🕶️ تصدير بدون أسماء',exportAnon]].forEach(([id,label,fn])=>{
+    [['wrappedBtn','<svg class="ic"><use href="#ic-gift"/></svg> ملخص الشات (Wrapped)',openWrapped],['otdBtn','<svg class="ic"><use href="#ic-clock"/></svg> في مثل النهاردة',openOTD],['anonBtn','<svg class="ic"><use href="#ic-eyeoff"/></svg> تصدير بدون أسماء',exportAnon]].forEach(([id,label,fn])=>{
       const b=document.createElement('button');b.id=id;b.textContent=label;b.addEventListener('click',fn);anchor.parentNode.insertBefore(b,anchor);
     });
   }
@@ -3733,7 +3732,7 @@ function hydrateFromEmbedded(data){
   `;
   document.head.appendChild(css);
   const ov=document.createElement('div');ov.className='ex-ov';ov.id='exOverlay';
-  ov.innerHTML='<div class="ex-card"><div class="ex-h"><b>🧭 استكشاف الشات</b><button class="ex-b" id="exClose">✕</button></div><div class="ex-tabs" id="exTabs"></div><div id="exBody"></div></div>';
+  ov.innerHTML='<div class="ex-card"><div class="ex-h"><b><svg class="ic"><use href="#ic-compass"/></svg> استكشاف الشات</b><button class="ex-b" id="exClose"><svg class="ic"><use href="#ic-close"/></svg></button></div><div class="ex-tabs" id="exTabs"></div><div id="exBody"></div></div>';
   document.body.appendChild(ov);
   $('exClose').onclick=()=>ov.style.display='none';
   ov.addEventListener('click',e=>{if(e.target===ov)ov.style.display='none';});
@@ -3747,7 +3746,7 @@ function hydrateFromEmbedded(data){
     let h='<div style="font-size:13px;margin-bottom:6px">أنهي ساعة وأنهي يوم بتتكلموا فيه أكتر (كل ما اللون أغمق = رسايل أكتر)</div><div class="ex-hm"><span></span>'+Array.from({length:24},(_,i)=>'<span style="text-align:center">'+(i%3?'':i)+'</span>').join('');
     let best=[0,0,0];
     g.forEach((row,d)=>{h+='<span style="align-self:center">'+WD[d]+'</span>';row.forEach((v,hr)=>{if(v>best[2])best=[d,hr,v];h+='<i title="'+WD[d]+' '+hr+':00 = '+v+'" style="background:rgba(0,168,132,'+(0.08+0.92*v/mx).toFixed(2)+')"></i>';});});
-    h+='</div><div style="margin-top:10px;font-size:14px">🔥 أزحم وقت: <b>'+WD[best[0]]+' الساعة '+best[1]+':00</b> ('+best[2]+' رسالة)</div>';
+    h+='</div><div style="margin-top:10px;font-size:14px"><svg class="ic"><use href="#ic-flame"/></svg> أزحم وقت: <b>'+WD[best[0]]+' الساعة '+best[1]+':00</b> ('+best[2]+' رسالة)</div>';
     return h;
   }
   function timeline(){
@@ -3784,10 +3783,10 @@ function hydrateFromEmbedded(data){
     $('exOpt').onclick=e=>{const b=e.target.closest('button');if(!b||quiz.done)return;quiz.done=true;quiz.n++;const ok=b.dataset.s===q.m.sender;if(ok)quiz.score++;b.classList.add(ok?'ok':'no');
       [...$('exOpt').children].forEach(x=>{if(x.dataset.s===q.m.sender)x.classList.add('ok');});
       $('exScore').textContent=quiz.score+'/'+quiz.n;
-      $('exFb').innerHTML=(ok?'✅ صح!':'❌ غلط')+' ('+esc(q.m.date)+') <button class="ex-b p" id="exNextQ">السؤال اللي بعده ◀</button>';
+      $('exFb').innerHTML=(ok?'<svg class="ic"><use href="#ic-check"/></svg> صح!':'<svg class="ic"><use href="#ic-close"/></svg> غلط')+' ('+esc(q.m.date)+') <button class="ex-b p" id="exNextQ">السؤال اللي بعده ◀</button>';
       $('exNextQ').onclick=()=>{quiz.done=false;quiz.cur=newQ();quizView();};};
   }
-  const views={heat:['🔥 خريطة الوقت',heat],timeline:['📆 الخط الزمني',timeline],trend:['📈 كلمة عبر الزمن',trend],quiz:['🎮 مين قال ده؟',quizView]};
+  const views={heat:['<svg class="ic"><use href="#ic-flame"/></svg> خريطة الوقت',heat],timeline:['<svg class="ic"><use href="#ic-calendar"/></svg> الخط الزمني',timeline],trend:['<svg class="ic"><use href="#ic-chartline"/></svg> كلمة عبر الزمن',trend],quiz:['🎮 مين قال ده؟',quizView]};
   function open(tab){
     if(allMessages.length<5){if(typeof showTempNotice==='function')showTempNotice('افتح شات الأول.');return;}
     if(tab==='quiz'&&quiz)quiz.done=false;
@@ -3801,7 +3800,7 @@ function hydrateFromEmbedded(data){
   }
   $('exTabs').onclick=e=>{const b=e.target.closest('button');if(b)open(b.dataset.t);};
   const anchor=$('statsBtn');
-  if(anchor){const b=document.createElement('button');b.id='exploreBtn';b.textContent='🧭 استكشاف (خريطة، زمن، لعبة)';b.addEventListener('click',()=>open('heat'));anchor.parentNode.insertBefore(b,anchor);}
+  if(anchor){const b=document.createElement('button');b.id='exploreBtn';b.textContent='<svg class="ic"><use href="#ic-compass"/></svg> استكشاف (خريطة، زمن، لعبة)';b.addEventListener('click',()=>open('heat'));anchor.parentNode.insertBefore(b,anchor);}
   window.__explorer={open};
 })();
 
@@ -3811,7 +3810,7 @@ function hydrateFromEmbedded(data){
   const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const N=n=>Number(n).toLocaleString('en-US');
   const ov=document.createElement('div');ov.className='ex-ov';ov.id='deepOverlay';
-  ov.innerHTML='<div class="ex-card"><div class="ex-h"><b>🔬 تحليل أعمق</b><button class="ex-b" id="deepClose">✕</button></div><div id="deepBody"></div></div>';
+  ov.innerHTML='<div class="ex-card"><div class="ex-h"><b><svg class="ic"><use href="#ic-microscope"/></svg> تحليل أعمق</b><button class="ex-b" id="deepClose"><svg class="ic"><use href="#ic-close"/></svg></button></div><div id="deepBody"></div></div>';
   document.body.appendChild(ov);
   $('deepClose').onclick=()=>ov.style.display='none';
   ov.addEventListener('click',e=>{if(e.target===ov)ov.style.display='none';});
@@ -3836,15 +3835,15 @@ function hydrateFromEmbedded(data){
     const byN=conv.slice().sort((a,b)=>b.n-a.n)[0],byD=conv.slice().sort((a,b)=>(b.end-b.start)-(a.end-a.start))[0];
     const avgN=Math.round(real.length/conv.length);
     let h='';
-    h+=sec('🏆 لوحة الصدارة ('+names.length+' مشارك)',bars(names.map(n=>[n,per[n].m])));
-    h+=sec('📝 عدد الكلمات',bars(names.map(n=>[n,per[n].w])));
+    h+=sec('<svg class="ic"><use href="#ic-trophy"/></svg> لوحة الصدارة ('+names.length+' مشارك)',bars(names.map(n=>[n,per[n].m])));
+    h+=sec('<svg class="ic"><use href="#ic-pen"/></svg> عدد الكلمات',bars(names.map(n=>[n,per[n].w])));
     h+=sec('😀 الإيموجي',bars(names.map(n=>[n,per[n].emo])));
-    h+=sec('🔗 روابط اتبعتت',bars(names.map(n=>[n,per[n].link])));
+    h+=sec('<svg class="ic"><use href="#ic-link"/></svg> روابط اتبعتت',bars(names.map(n=>[n,per[n].link])));
     h+=sec('❓ أسئلة محدش رد عليها (24 ساعة)',bars(names.map(n=>[n,per[n].unans])));
-    h+=sec('💬 المحادثات (سكوت أكتر من 3 ساعات = محادثة جديدة)','<div style="font-size:13px;line-height:1.9">عدد المحادثات: <b>'+N(conv.length)+'</b> • متوسط '+avgN+' رسالة للمحادثة<br>أطول محادثة (رسايل): <b>'+N(byN.n)+'</b> — '+esc(byN.start.toLocaleDateString('ar-EG'))+' <button class="ex-b" data-id="'+byN.first+'">روح</button><br>أطول محادثة (وقت): <b>'+dur(byD.end-byD.start)+'</b> — '+esc(byD.start.toLocaleDateString('ar-EG'))+' <button class="ex-b" data-id="'+byD.first+'">روح</button></div>');
+    h+=sec('<svg class="ic"><use href="#ic-chat"/></svg> المحادثات (سكوت أكتر من 3 ساعات = محادثة جديدة)','<div style="font-size:13px;line-height:1.9">عدد المحادثات: <b>'+N(conv.length)+'</b> • متوسط '+avgN+' رسالة للمحادثة<br>أطول محادثة (رسايل): <b>'+N(byN.n)+'</b> — '+esc(byN.start.toLocaleDateString('ar-EG'))+' <button class="ex-b" data-id="'+byN.first+'">روح</button><br>أطول محادثة (وقت): <b>'+dur(byD.end-byD.start)+'</b> — '+esc(byD.start.toLocaleDateString('ar-EG'))+' <button class="ex-b" data-id="'+byD.first+'">روح</button></div>');
     const td=Object.entries(doms).sort((a,b)=>b[1]-a[1]).slice(0,8);
     if(td.length)h+=sec('🌐 أكتر مواقع اتشاركت',bars(td));
-    h+=sec('📏 أطول رسالة','<div style="font-size:13px">'+esc(longest.sender)+' — '+N(longest.content.length)+' حرف ('+esc(longest.date)+') <button class="ex-b" data-id="'+longest.id+'">روح</button></div>');
+    h+=sec('<svg class="ic"><use href="#ic-ruler"/></svg> أطول رسالة','<div style="font-size:13px">'+esc(longest.sender)+' — '+N(longest.content.length)+' حرف ('+esc(longest.date)+') <button class="ex-b" data-id="'+longest.id+'">روح</button></div>');
     return h;
   }
   function open(){
@@ -3854,7 +3853,7 @@ function hydrateFromEmbedded(data){
     ov.style.display='flex';
   }
   const anchor=$('statsBtn');
-  if(anchor){const b=document.createElement('button');b.id='deepBtn';b.textContent='🔬 تحليل أعمق';b.addEventListener('click',open);anchor.parentNode.insertBefore(b,anchor);}
+  if(anchor){const b=document.createElement('button');b.id='deepBtn';b.textContent='<svg class="ic"><use href="#ic-microscope"/></svg> تحليل أعمق';b.addEventListener('click',open);anchor.parentNode.insertBefore(b,anchor);}
   window.__deep={open,run};
 })();
 
@@ -3866,7 +3865,7 @@ function hydrateFromEmbedded(data){
   const fmtD=s=>{s=Math.round(s);if(s<60)return s+' ث';const m=Math.floor(s/60),r=s%60;if(m<60)return m+':'+String(r).padStart(2,'0')+' د';const h=Math.floor(m/60);return h+' س '+(m%60)+' د';};
   const MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   const ov=document.createElement('div');ov.className='ex-ov';ov.id='voiceOverlay';
-  ov.innerHTML='<div class="ex-card"><div class="ex-h"><b>🎙️ تحليل الريكوردات (الرسائل الصوتية)</b><button class="ex-b" id="voiceClose">✕</button></div><div id="voiceBody"></div></div>';
+  ov.innerHTML='<div class="ex-card"><div class="ex-h"><b><svg class="ic"><use href="#ic-mic"/></svg> تحليل الريكوردات (الرسائل الصوتية)</b><button class="ex-b" id="voiceClose"><svg class="ic"><use href="#ic-close"/></svg></button></div><div id="voiceBody"></div></div>';
   document.body.appendChild(ov);
   $('voiceClose').onclick=()=>{ov.style.display='none';stopAll();};
   ov.addEventListener('click',e=>{if(e.target===ov){ov.style.display='none';stopAll();}});
@@ -3921,25 +3920,25 @@ function hydrateFromEmbedded(data){
     else h+='<br><span style="color:#b26a00">المدد مش متاحة: الملف من غير ميديا ('+(nm?'الملفات الصوتية ماتفتحتش في المتصفح ده':'ارفع zip مع الوسائط')+'). الإحصائيات دي بالعدد بس.</span>';
     h+='</div>';
     h+=sec('🎤 مين بيبعت ريكوردات أكتر',bars(names.map(n=>[n,per[n].n])));
-    h+=sec('🗣️ نسبة الريكوردات من رسايل كل واحد',bars(names.map(n=>[n,Math.round(per[n].n/tot[n]*1000)/10]),v=>v+'%'));
+    h+=sec('<svg class="ic"><use href="#ic-speech"/></svg> نسبة الريكوردات من رسايل كل واحد',bars(names.map(n=>[n,Math.round(per[n].n/tot[n]*1000)/10]),v=>v+'%'));
     if(known.length){
       h+=sec('⏱️ إجمالي مدة كل واحد',bars(names.map(n=>[n,per[n].d]),fmtD));
-      h+=sec('📏 متوسط الريكورد',bars(names.filter(n=>per[n].k).map(n=>[n,per[n].d/per[n].k]),fmtD));
+      h+=sec('<svg class="ic"><use href="#ic-ruler"/></svg> متوسط الريكورد',bars(names.filter(n=>per[n].k).map(n=>[n,per[n].d/per[n].k]),fmtD));
       const bk=[['أقل من 10 ث',0,10],['10–30 ث',10,30],['30–60 ث',30,60],['1–3 د',60,180],['أكتر من 3 د',180,1e9]];
-      h+=sec('📊 توزيع الأطوال',bars(bk.map(([l,a,b])=>[l,known.filter(v=>v.dur>=a&&v.dur<b).length])));
+      h+=sec('<svg class="ic"><use href="#ic-chart"/></svg> توزيع الأطوال',bars(bk.map(([l,a,b])=>[l,known.filter(v=>v.dur>=a&&v.dur<b).length])));
     }
     const hr=Array(24).fill(0);vs.forEach(v=>hr[v.m.timestamp.getHours()]++);
     h+=sec('🕒 الريكوردات حسب الساعة',bars(hr.map((c,i)=>[i+':00',c]).filter(r=>r[1]>0)));
     const mo={};vs.forEach(v=>{const k=v.m.timestamp.getFullYear()*12+v.m.timestamp.getMonth();mo[k]=(mo[k]||0)+1;});
-    h+=sec('📆 الريكوردات حسب الشهر',bars(Object.keys(mo).map(Number).sort((a,b)=>a-b).map(k=>[MN[k%12]+' '+Math.floor(k/12),mo[k]])));
+    h+=sec('<svg class="ic"><use href="#ic-calendar"/></svg> الريكوردات حسب الشهر',bars(Object.keys(mo).map(Number).sort((a,b)=>a-b).map(k=>[MN[k%12]+' '+Math.floor(k/12),mo[k]])));
     const dy={};vs.forEach(v=>{const k=v.m.timestamp.toDateString();dy[k]=(dy[k]||0)+1;});
     const bd=Object.entries(dy).sort((a,b)=>b[1]-a[1])[0];
     h+='<div style="margin-top:10px;font-size:13px">📅 أكتر يوم ريكوردات: <b>'+esc(new Date(bd[0]).toLocaleDateString('ar-EG'))+'</b> ('+bd[1]+')</div>';
     if(known.length){
       const top=known.slice().sort((a,b)=>b.dur-a.dur).slice(0,8);
-      h+=sec('🏆 أطول 8 ريكوردات','<div>'+top.map(v=>'<div class="ex-q" style="padding:8px;margin:6px 0;font-size:13px">'+esc(v.m.sender)+' • '+esc(v.m.date+' '+v.m.time)+' • <b>'+fmtD(v.dur)+'</b> <button class="ex-b" data-id="'+v.m.id+'">روح للرسالة</button><br><audio controls preload="none" src="'+mediaMap[v.key]+'" style="width:100%;margin-top:6px"></audio></div>').join('')+'</div>');
+      h+=sec('<svg class="ic"><use href="#ic-trophy"/></svg> أطول 8 ريكوردات','<div>'+top.map(v=>'<div class="ex-q" style="padding:8px;margin:6px 0;font-size:13px">'+esc(v.m.sender)+' • '+esc(v.m.date+' '+v.m.time)+' • <b>'+fmtD(v.dur)+'</b> <button class="ex-b" data-id="'+v.m.id+'">روح للرسالة</button><br><audio controls preload="none" src="'+mediaMap[v.key]+'" style="width:100%;margin-top:6px"></audio></div>').join('')+'</div>');
     }
-    h+='<div style="margin-top:12px"><button class="ex-b p" id="voiceCsv">📄 تصدير جدول الريكوردات CSV</button></div>';
+    h+='<div style="margin-top:12px"><button class="ex-b p" id="voiceCsv"><svg class="ic"><use href="#ic-doc"/></svg> تصدير جدول الريكوردات CSV</button></div>';
     h+='<div style="margin-top:8px;font-size:12px;opacity:.7">ملاحظة: التفريغ لنص (تحويل الصوت لكلام) مش متاح، والمدد بتتحسب جوه المتصفح بدون رفع أي حاجة.</div>';
     body.innerHTML=h;
     body.querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>{ov.style.display='none';stopAll();if(typeof jumpToMessage==='function')jumpToMessage(+b.dataset.id);});
@@ -3947,7 +3946,7 @@ function hydrateFromEmbedded(data){
       const b=new Blob(['\ufeff'+rows.join('\r\n')],{type:'text/csv;charset=utf-8'});const u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='voice-notes.csv';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);};
   }
   const anchor=$('statsBtn');
-  if(anchor){const b=document.createElement('button');b.id='voiceBtn';b.textContent='🎙️ تحليل الريكوردات';b.addEventListener('click',open);anchor.parentNode.insertBefore(b,anchor);}
+  if(anchor){const b=document.createElement('button');b.id='voiceBtn';b.textContent='<svg class="ic"><use href="#ic-mic"/></svg> تحليل الريكوردات';b.addEventListener('click',open);anchor.parentNode.insertBefore(b,anchor);}
   window.__voice={open,isVoice,get last(){return last;}};
 })();
 
@@ -4019,18 +4018,18 @@ window.__trCore=(function(){
     const vs=(window.__voice&&window.__voice.last)||[];
     const items=vs.filter(v=>v.key&&mediaMap[v.key]);
     const box=document.createElement('div');box.id='trBox';box.style.cssText='margin-top:16px;border-top:1px solid #8884;padding-top:10px';
-    if(!items.length){box.innerHTML='<b>📝 تفريغ الصوت لنص</b><div style="font-size:12px;opacity:.75;margin-top:4px">محتاج تصدير واتساب <b>مع الوسائط (zip)</b> عشان الملفات الصوتية تبقى موجودة.</div>';body.appendChild(box);return;}
-    box.innerHTML='<b>📝 تفريغ الصوت لنص (تجريبي)</b><div style="font-size:12px;opacity:.8;line-height:1.7;margin:4px 0">بيشتغل جوه المتصفح بنموذج Whisper المجاني، والصوت <b>مبيتبعتش لأي سيرفر</b>. أول مرة بينزّل النموذج (tiny ≈ 40 ميجا، base ≈ 80 ميجا) فيُفضّل واي فاي. الدقة بالعربي المصري متوسطة، وtiny أضعف من base. بيشتغل على كروم/إيدج، وممكن يبقى بطيء على موبايل ضعيف.</div>'+
-      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><select id="trModel" class="ex-b"><option value="Xenova/whisper-tiny">tiny (أسرع)</option><option value="Xenova/whisper-base" selected>base (أدق)</option></select><select id="trLang" class="ex-b"><option value="arabic" selected>عربي</option><option value="english">English</option><option value="auto">تلقائي</option></select><button class="ex-b p" id="trAll">فرّغ أول 10</button><button class="ex-b" id="trDl">💾 تنزيل التفريغ</button></div>'+
-      '<div id="trProg" style="font-size:12px;margin:4px 0"></div><div style="display:flex;gap:6px;margin:6px 0"><input id="trSearch" placeholder="🔎 دور جوه التفريغ" style="flex:1;padding:6px;border:1px solid #8886;border-radius:10px"></div><div id="trList"></div>';
+    if(!items.length){box.innerHTML='<b><svg class="ic"><use href="#ic-pen"/></svg> تفريغ الصوت لنص</b><div style="font-size:12px;opacity:.75;margin-top:4px">محتاج تصدير واتساب <b>مع الوسائط (zip)</b> عشان الملفات الصوتية تبقى موجودة.</div>';body.appendChild(box);return;}
+    box.innerHTML='<b><svg class="ic"><use href="#ic-pen"/></svg> تفريغ الصوت لنص (تجريبي)</b><div style="font-size:12px;opacity:.8;line-height:1.7;margin:4px 0">بيشتغل جوه المتصفح بنموذج Whisper المجاني، والصوت <b>مبيتبعتش لأي سيرفر</b>. أول مرة بينزّل النموذج (tiny ≈ 40 ميجا، base ≈ 80 ميجا) فيُفضّل واي فاي. الدقة بالعربي المصري متوسطة، وtiny أضعف من base. بيشتغل على كروم/إيدج، وممكن يبقى بطيء على موبايل ضعيف.</div>'+
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><select id="trModel" class="ex-b"><option value="Xenova/whisper-tiny">tiny (أسرع)</option><option value="Xenova/whisper-base" selected>base (أدق)</option></select><select id="trLang" class="ex-b"><option value="arabic" selected>عربي</option><option value="english">English</option><option value="auto">تلقائي</option></select><button class="ex-b p" id="trAll">فرّغ أول 10</button><button class="ex-b" id="trDl"><svg class="ic"><use href="#ic-save"/></svg> تنزيل التفريغ</button></div>'+
+      '<div id="trProg" style="font-size:12px;margin:4px 0"></div><div style="display:flex;gap:6px;margin:6px 0"><input id="trSearch" placeholder="<svg class="ic"><use href="#ic-searchplus"/></svg> دور جوه التفريغ" style="flex:1;padding:6px;border:1px solid #8886;border-radius:10px"></div><div id="trList"></div>';
     body.appendChild(box);
     const list=$('trList');
     const draw=()=>{const q=($('trSearch').value||'').trim().toLowerCase();
-      list.innerHTML=items.slice(0,60).filter(v=>!q||(T[v.key]||'').toLowerCase().includes(q)).map(v=>{const i=items.indexOf(v);return '<div class="ex-q" style="padding:8px;margin:6px 0;font-size:13px">'+esc(v.m.sender)+' • '+esc(v.m.date+' '+v.m.time)+(v.dur!=null?' • '+Math.round(v.dur)+' ث':'')+' <button class="ex-b" data-i="'+i+'">📝 فرّغ</button><div id="trT'+i+'" style="margin-top:6px;white-space:pre-wrap">'+(T[v.key]?esc(T[v.key]):'')+'</div></div>';}).join('')||'<div style="font-size:12px;opacity:.7">مفيش نتايج.</div>';
+      list.innerHTML=items.slice(0,60).filter(v=>!q||(T[v.key]||'').toLowerCase().includes(q)).map(v=>{const i=items.indexOf(v);return '<div class="ex-q" style="padding:8px;margin:6px 0;font-size:13px">'+esc(v.m.sender)+' • '+esc(v.m.date+' '+v.m.time)+(v.dur!=null?' • '+Math.round(v.dur)+' ث':'')+' <button class="ex-b" data-i="'+i+'"><svg class="ic"><use href="#ic-pen"/></svg> فرّغ</button><div id="trT'+i+'" style="margin-top:6px;white-space:pre-wrap">'+(T[v.key]?esc(T[v.key]):'')+'</div></div>';}).join('')||'<div style="font-size:12px;opacity:.7">مفيش نتايج.</div>';
       list.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>run([items[+b.dataset.i]]));};
     draw();$('trSearch').oninput=draw;
     const prog=$('trProg');
-    const onProg=p=>{if(p&&p.status==='progress'&&p.file){prog.textContent='⬇️ تنزيل النموذج: '+(p.file.split('/').pop())+' '+Math.round(p.progress||0)+'%';}else if(p&&p.status==='ready'){prog.textContent='✅ النموذج جاهز';}};
+    const onProg=p=>{if(p&&p.status==='progress'&&p.file){prog.textContent='<svg class="ic"><use href="#ic-download"/></svg> تنزيل النموذج: '+(p.file.split('/').pop())+' '+Math.round(p.progress||0)+'%';}else if(p&&p.status==='ready'){prog.textContent='<svg class="ic"><use href="#ic-check"/></svg> النموذج جاهز';}};
     async function run(arr){
       if(busy)return;busy=true;const model=$('trModel').value,lang=$('trLang').value;
       try{
@@ -4038,10 +4037,10 @@ window.__trCore=(function(){
           const it=arr[k];if(T[it.key])continue;
           prog.textContent='⏳ بنفرّغ '+(k+1)+' / '+arr.length+'...';
           try{const ck=window.__trCore.key();const tx=await transcribeOne(it,model,lang,onProg)||'(مفيش كلام واضح)';if(window.__trCore.key()!==ck){window.__trCore.saveTo(ck,it.key,tx);prog.textContent='الشات اتغيّر، التفريغ اتحفظ للشات القديم';break;}T[it.key]=tx;}
-          catch(e){console.error(e);T[it.key]='';prog.textContent='⚠️ فشل: '+(e&&e.message||e);if(/fetch|network|import|load/i.test(String(e&&e.message)))break;}
+          catch(e){console.error(e);T[it.key]='';prog.textContent='<svg class="ic"><use href="#ic-warning"/></svg> فشل: '+(e&&e.message||e);if(/fetch|network|import|load/i.test(String(e&&e.message)))break;}
           trSave();draw();
         }
-        if(!/فشل/.test(prog.textContent))prog.textContent='✅ خلصنا';
+        if(!/فشل/.test(prog.textContent))prog.textContent='<svg class="ic"><use href="#ic-check"/></svg> خلصنا';
       }finally{busy=false;}
     }
     $('trAll').onclick=()=>run(items.slice(0,10));
@@ -4064,7 +4063,7 @@ window.__trCore=(function(){
     list=((window.__voice&&window.__voice.last)||[]).filter(v=>v.key&&mediaMap[v.key]).sort((a,b)=>a.m.timestamp-b.m.timestamp);
     if(!list.length)return;
     const box=document.createElement('div');box.id='vpBox';box.style.cssText='margin:12px 0;padding:10px;border-radius:12px;background:#00a88422';
-    box.innerHTML='<b>▶ تشغيل الريكوردات ورا بعض</b><div id="vpNow" style="font-size:13px;margin:6px 0">'+list.length+' ريكورد جاهزين</div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button class="ex-b" id="vpPrev">⏮</button><button class="ex-b p" id="vpPlay">▶ شغّل</button><button class="ex-b" id="vpNext">⏭</button><select id="vpRate" class="ex-b"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><select id="vpWho" class="ex-b"><option value="">الكل</option>'+[...new Set(list.map(v=>v.m.sender))].map(s=>'<option>'+esc(s)+'</option>').join('')+'</select><button class="ex-b" id="vpGo">روح للرسالة</button><button class="ex-b" id="vpOnly">🎙️ اعرض الريكوردات بس في الشات</button></div>';
+    box.innerHTML='<b>▶ تشغيل الريكوردات ورا بعض</b><div id="vpNow" style="font-size:13px;margin:6px 0">'+list.length+' ريكورد جاهزين</div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button class="ex-b" id="vpPrev">⏮</button><button class="ex-b p" id="vpPlay">▶ شغّل</button><button class="ex-b" id="vpNext">⏭</button><select id="vpRate" class="ex-b"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><select id="vpWho" class="ex-b"><option value="">الكل</option>'+[...new Set(list.map(v=>v.m.sender))].map(s=>'<option>'+esc(s)+'</option>').join('')+'</select><button class="ex-b" id="vpGo">روح للرسالة</button><button class="ex-b" id="vpOnly"><svg class="ic"><use href="#ic-mic"/></svg> اعرض الريكوردات بس في الشات</button></div>';
     const first=body.querySelector('div');body.insertBefore(box,first?first.nextSibling:null);
     $('vpPlay').onclick=()=>playing?pause():start(idx);
     $('vpPrev').onclick=()=>start(Math.max(0,idx-1));
@@ -4140,11 +4139,11 @@ window.__trCore=(function(){
       const d=document.createElement('div');w.style.flexWrap='wrap';d.className='tr-inline';d.style.cssText='flex:0 0 100%;width:100%;box-sizing:border-box;font-size:12.5px;margin-top:4px;line-height:1.6;color:#333;background:#00a88418;border-radius:8px;padding:4px 8px';
       const paint=()=>{const t=T()[key];
         if(t){d.innerHTML='📝 <span class="tr-t">'+esc(t)+'</span> <button type="button" class="tr-ed" title="عدّل النص" style="border:0;background:none;cursor:pointer;padding:0 4px">✏️</button>';d.style.display='block';
-          d.querySelector('.tr-ed').onclick=()=>{d.innerHTML='<textarea style="width:100%;min-height:60px;font:inherit;border-radius:8px;border:1px solid #8886;padding:4px"></textarea><div><button type="button" class="tr-sv" style="margin:4px 2px">💾 احفظ</button><button type="button" class="tr-cx">إلغاء</button></div>';const ta=d.querySelector('textarea');ta.value=t;
+          d.querySelector('.tr-ed').onclick=()=>{d.innerHTML='<textarea style="width:100%;min-height:60px;font:inherit;border-radius:8px;border:1px solid #8886;padding:4px"></textarea><div><button type="button" class="tr-sv" style="margin:4px 2px"><svg class="ic"><use href="#ic-save"/></svg> احفظ</button><button type="button" class="tr-cx">إلغاء</button></div>';const ta=d.querySelector('textarea');ta.value=t;
             d.querySelector('.tr-sv').onclick=()=>{T()[key]=ta.value.trim()||'(مفيش كلام واضح)';sv();paint();};d.querySelector('.tr-cx').onclick=paint;};}
-        else{d.innerHTML='<button type="button" style="border:0;background:none;color:#00a884;font-weight:600;cursor:pointer;padding:0">📝 فرّغ الريكورد ده</button>';
+        else{d.innerHTML='<button type="button" style="border:0;background:none;color:#00a884;font-weight:600;cursor:pointer;padding:0"><svg class="ic"><use href="#ic-pen"/></svg> فرّغ الريكورد ده</button>';
           d.firstChild.onclick=async()=>{if(busy){d.textContent='استنى، فيه تفريغ شغال...';return;}busy=true;d.textContent='⏳ بيفرّغ (أول مرة بينزّل النموذج)...';
-            try{await one(key);}catch(e){d.textContent='⚠️ فشل: '+(e&&e.message||e);busy=false;return;}busy=false;paint();};}};
+            try{await one(key);}catch(e){d.textContent='<svg class="ic"><use href="#ic-warning"/></svg> فشل: '+(e&&e.message||e);busy=false;return;}busy=false;paint();};}};
       paint();w.appendChild(d);
     });
   }
@@ -4159,7 +4158,7 @@ window.__trCore=(function(){
     const box=document.createElement('div');box.id='tr2Box';box.style.cssText='margin:14px 0;padding:10px;border-radius:12px;background:#7c4dff1a';
     box.innerHTML='<b>🧾 التفريغ الكامل والبحث والكلمات</b><div id="tr2Stat" style="font-size:13px;margin:6px 0"></div>'+
      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px"><select id="tr2Model" class="ex-b"><option value="Xenova/whisper-tiny">tiny (سريع، ضعيف)</option><option value="Xenova/whisper-base">base (متوسط)</option><option value="Xenova/whisper-small">small (أدق، تقيل ~250MB)</option></select><select id="tr2Lang" class="ex-b"><option value="arabic">عربي</option><option value="auto">تلقائي</option><option value="english">English</option></select></div>'+
-     '<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="ex-b" id="tr2Read" type="button">📖 اقرا الريكوردات كنص</button><button class="ex-b" id="tr2All" type="button">⚡ فرّغ الكل</button><button class="ex-b" id="tr2Stop" type="button">⏹ وقف</button><button class="ex-b" id="tr2Words" type="button">🔤 أكتر كلمات</button><button class="ex-b" id="tr2Exp" type="button">⬇️ الشات + التفريغ (TXT)</button></div>'+
+     '<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="ex-b" id="tr2Read" type="button"><svg class="ic"><use href="#ic-bookopen"/></svg> اقرا الريكوردات كنص</button><button class="ex-b" id="tr2All" type="button"><svg class="ic"><use href="#ic-bolt"/></svg> فرّغ الكل</button><button class="ex-b" id="tr2Stop" type="button">⏹ وقف</button><button class="ex-b" id="tr2Words" type="button"><svg class="ic"><use href="#ic-letters"/></svg> أكتر كلمات</button><button class="ex-b" id="tr2Exp" type="button"><svg class="ic"><use href="#ic-download"/></svg> الشات + التفريغ (TXT)</button></div>'+
      '<div id="tr2Prog" style="font-size:12px;margin:6px 0"></div><div id="tr2Out"></div>';
     body.insertBefore(box,body.children[1]||null);
     const stat=()=>{ld();const n=vs.filter(v=>T()[v.key]).length;$('tr2Stat').textContent='اتفرّغ '+n+' من '+vs.length+' ريكورد. التفريغ بيظهر تحت كل ريكورد في الشات وبيدخل في البحث.';};
@@ -4168,15 +4167,15 @@ window.__trCore=(function(){
     $('tr2Model').onchange=e=>safeLS.setItem('wa-viewer-tr-model',e.target.value);$('tr2Lang').onchange=e=>safeLS.setItem('wa-viewer-tr-lang',e.target.value);
     $('tr2Read').onclick=()=>{ld();const rows=vs.slice().sort((a,b)=>a.m.timestamp-b.m.timestamp).filter(v=>T()[v.key]);
       if(!rows.length){$('tr2Out').textContent='لسه مفيش تفريغ.';return;}
-      $('tr2Out').innerHTML='<input id="tr2Q" placeholder="🔎 دور في النص" style="width:100%;padding:6px;border:1px solid #8886;border-radius:10px;margin:6px 0"><div id="tr2R"></div><button class="ex-b" id="tr2Copy" type="button">📋 انسخ الكل</button>';
+      $('tr2Out').innerHTML='<input id="tr2Q" placeholder="<svg class="ic"><use href="#ic-searchplus"/></svg> دور في النص" style="width:100%;padding:6px;border:1px solid #8886;border-radius:10px;margin:6px 0"><div id="tr2R"></div><button class="ex-b" id="tr2Copy" type="button"><svg class="ic"><use href="#ic-clipboard"/></svg> انسخ الكل</button>';
       const draw=()=>{const q=($('tr2Q').value||'').trim().toLowerCase();$('tr2R').innerHTML=rows.filter(v=>!q||T()[v.key].toLowerCase().includes(q)).map(v=>'<div class="ex-q" style="padding:8px;margin:6px 0;font-size:13px;line-height:1.7"><small>'+esc(v.m.sender)+' • '+esc(v.m.date+' '+v.m.time)+'</small><br>'+esc(T()[v.key])+'</div>').join('')||'مفيش نتيجة';};
       draw();$('tr2Q').oninput=draw;
-      $('tr2Copy').onclick=()=>{const tx=rows.map(v=>'['+v.m.date+' '+v.m.time+'] '+v.m.sender+': '+T()[v.key]).join('\n');const fb=()=>{try{const ta=document.createElement('textarea');ta.value=tx;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();$('tr2Copy').textContent=ok?'✅ اتنسخ':'⚠️ المتصفح منع النسخ';}catch(e){$('tr2Copy').textContent='⚠️ المتصفح منع النسخ';}};
-        try{navigator.clipboard.writeText(tx).then(()=>{$('tr2Copy').textContent='✅ اتنسخ';},fb);}catch(e){fb();}};};
+      $('tr2Copy').onclick=()=>{const tx=rows.map(v=>'['+v.m.date+' '+v.m.time+'] '+v.m.sender+': '+T()[v.key]).join('\n');const fb=()=>{try{const ta=document.createElement('textarea');ta.value=tx;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();$('tr2Copy').textContent=ok?'<svg class="ic"><use href="#ic-check"/></svg> اتنسخ':'<svg class="ic"><use href="#ic-warning"/></svg> المتصفح منع النسخ';}catch(e){$('tr2Copy').textContent='<svg class="ic"><use href="#ic-warning"/></svg> المتصفح منع النسخ';}};
+        try{navigator.clipboard.writeText(tx).then(()=>{$('tr2Copy').textContent='<svg class="ic"><use href="#ic-check"/></svg> اتنسخ';},fb);}catch(e){fb();}};};
     $('tr2All').onclick=async()=>{if(busy)return;busy=true;stop=false;const todo=vs.filter(v=>!T()[v.key]);const t0=Date.now();let done=0;
       for(const v of todo){if(stop)break;$('tr2Prog').textContent='⏳ '+(done+1)+' / '+todo.length+(done?' • باقي حوالي '+Math.round((Date.now()-t0)/done*(todo.length-done)/60000)+' دقيقة':' (أول واحد بينزّل النموذج)');
-        try{await one(v.key);}catch(e){$('tr2Prog').textContent='⚠️ وقف بسبب: '+(e&&e.message||e);break;}done++;stat();}
-      busy=false;if(!/⚠️/.test($('tr2Prog').textContent))$('tr2Prog').textContent=stop?'⏹ اتوقف. اللي خلص اتحفظ.':'✅ خلصنا الكل';stat();decorate();};
+        try{await one(v.key);}catch(e){$('tr2Prog').textContent='<svg class="ic"><use href="#ic-warning"/></svg> وقف بسبب: '+(e&&e.message||e);break;}done++;stat();}
+      busy=false;if(!/⚠️/.test($('tr2Prog').textContent))$('tr2Prog').textContent=stop?'⏹ اتوقف. اللي خلص اتحفظ.':'<svg class="ic"><use href="#ic-check"/></svg> خلصنا الكل';stat();decorate();};
     $('tr2Stop').onclick=()=>{stop=true;};
     $('tr2Words').onclick=()=>{ld();const by={};vs.forEach(v=>{if(T()[v.key])(by[v.m.sender]=by[v.m.sender]||[]).push(T()[v.key]);});
       const names=Object.keys(by);if(!names.length){$('tr2Out').textContent='لسه مفيش تفريغ. دوس "فرّغ الكل" الأول.';return;}
@@ -4224,5 +4223,6 @@ function museImportLS(inp){var f=inp.files[0];if(!f)return;var r=new FileReader(
   #pwa-install-btn{order:0;flex:0 0 100%!important;width:100%!important;min-height:44px!important;height:auto!important;white-space:nowrap!important;font-size:14px!important;padding:0 12px!important;box-sizing:border-box}
   #app.app{order:1;flex:0 0 100%!important;width:100%!important;max-width:100%!important;min-width:0!important;min-height:calc(100vh - 58px)!important}
 }
-</style></body>
+</style><style id="ui-icons-css">.ic{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-0.22em;flex:0 0 auto}button .ic,label .ic{margin-inline-end:5px}button > .ic:only-child,label > .ic:only-child{margin:0}.stat-row .ic,.stat-section-title .ic,.gallery-tab .ic,.stat-row b .ic{margin-inline-end:4px}</style><svg id="ui-icons" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="ic-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9.5 13.9 11.4 12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/></symbol><symbol id="ic-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 6.2A9.7 9.7 0 0112 6c5 0 9 6 9 6a17 17 0 01-2.5 3.3"/><path d="M6.2 8.2A17 17 0 003 12s4 6 9 6a9.6 9.6 0 003.9-.8"/><path d="M9.9 9.9a3 3 0 004.2 4.2"/></symbol><symbol id="ic-moon" viewBox="0 0 24 24"><path d="M20.5 13.3A8.5 8.5 0 1111 3.6a6.6 6.6 0 009.5 9.7z"/></symbol><symbol id="ic-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M4.6 7.2l2 1.2M17.4 15.6l2 1.2M4.6 16.8l2-1.2M17.4 8.4l2-1.2"/></symbol><symbol id="ic-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol><symbol id="ic-wrench" viewBox="0 0 24 24"><path d="M15.2 4.6a4.6 4.6 0 00-6 6L4 15.8 8.2 20l5.2-5.2a4.6 4.6 0 006-6l-2.9 2.9-2.8-2.8z"/></symbol><symbol id="ic-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 17l4.6-4.6 3.2 3.2 2.4-2.4 4.8 4.8"/></symbol><symbol id="ic-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3 12h18"/></symbol><symbol id="ic-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0"/><path d="M12 18v3"/></symbol><symbol id="ic-link" viewBox="0 0 24 24"><path d="M9.5 14.5l5-5"/><path d="M11 7l1.6-1.6a3.8 3.8 0 015.4 5.4L16.4 12.4"/><path d="M13 17l-1.6 1.6a3.8 3.8 0 01-5.4-5.4L7.6 11.6"/></symbol><symbol id="ic-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M4.5 19.5h15"/></symbol><symbol id="ic-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V5M16 20v-7M22 20H2"/></symbol><symbol id="ic-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-9.4A4.1 4.1 0 0112 8a4.1 4.1 0 017.5 2.6C19.5 15.4 12 20 12 20z"/></symbol><symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.8L12 16.9l-5.3 2.7 1.1-5.8-4.3-4.1 5.9-.8z"/></symbol><symbol id="ic-folder" viewBox="0 0 24 24"><path d="M3.5 7.5A2 2 0 015.5 5.5h3.4l2 2.4h7.6a2 2 0 012 2v7.6a2 2 0 01-2 2H5.5a2 2 0 01-2-2z"/></symbol><symbol id="ic-package" viewBox="0 0 24 24"><path d="M12 3l8 4.2v9.6L12 21l-8-4.2V7.2z"/><path d="M4 7.2l8 4.3 8-4.3M12 11.5V21"/></symbol><symbol id="ic-doc" viewBox="0 0 24 24"><path d="M14 3.5H7.5a2 2 0 00-2 2v13a2 2 0 002 2h9a2 2 0 002-2V8z"/><path d="M14 3.5V8h4.5"/><path d="M8.5 12.5h7M8.5 16h5"/></symbol><symbol id="ic-printer" viewBox="0 0 24 24"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="7" rx="2"/><path d="M7 15h10v5H7z"/></symbol><symbol id="ic-undo" viewBox="0 0 24 24"><path d="M9 7H5v4"/><path d="M5 11a7 7 0 1114 0 7 7 0 01-7 7"/></symbol><symbol id="ic-share" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M4.5 14v4.5a2 2 0 002 2h11a2 2 0 002-2V14"/></symbol><symbol id="ic-book" viewBox="0 0 24 24"><path d="M4.5 5.5A2 2 0 016.5 3.5h12v17h-12a2 2 0 01-2-2z"/><path d="M4.5 5.5v12"/><path d="M9 8h6M9 11.5h6"/></symbol><symbol id="ic-inbox" viewBox="0 0 24 24"><path d="M4 13.5l2.2-7A2 2 0 018.1 5h7.8a2 2 0 011.9 1.5l2.2 7"/><path d="M4 13.5h4l1.2 2.2h5.6L16 13.5h4v4.6a2 2 0 01-2 2H6a2 2 0 01-2-2z"/></symbol><symbol id="ic-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M14.5 5.5l3 3"/></symbol><symbol id="ic-save" viewBox="0 0 24 24"><path d="M5 4.5h11L19.5 8v11.5a1 1 0 01-1 1h-13a1 1 0 01-1-1v-14a1 1 0 011-1z"/><path d="M8 4.5v5h7v-5M8 20.5v-6h8v6"/></symbol><symbol id="ic-letters" viewBox="0 0 24 24"><path d="M3 18l4.5-12 4.5 12M4.6 14h5.8"/><path d="M20.5 18v-5.2a3 3 0 00-6 0M20.5 15h-3a1.6 1.6 0 000 3.2h3"/></symbol><symbol id="ic-clipboard" viewBox="0 0 24 24"><rect x="6" y="4.5" width="12" height="16" rx="2"/><path d="M9.5 4.5V3h5v1.5"/><path d="M9.5 10h5M9.5 13.5h5"/></symbol><symbol id="ic-bookopen" viewBox="0 0 24 24"><path d="M12 6.5C10 4.8 7 4.5 4.5 5.5v12c2.5-1 5.5-.7 7.5 1 2-1.7 5-2 7.5-1v-12C17 4.5 14 4.8 12 6.5z"/><path d="M12 6.5v12"/></symbol><symbol id="ic-bolt" viewBox="0 0 24 24"><path d="M13.5 3L6 13.5h5L10.5 21 18 10.5h-5z"/></symbol><symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol><symbol id="ic-searchplus" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4M11 8.5v5M8.5 11h5"/></symbol><symbol id="ic-warning" viewBox="0 0 24 24"><path d="M12 4.5l8.5 15H3.5z"/><path d="M12 9.5v4.2M12 16.4v.6"/></symbol><symbol id="ic-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-10"/></symbol><symbol id="ic-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5a2 2 0 01-2 2H9l-5 3.5V5.5z"/><path d="M8 9.5h8M8 12.8h5"/></symbol><symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.5V12l3.2 2"/></symbol><symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></symbol><symbol id="ic-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8 10V7.5a4 4 0 018 0V10"/></symbol><symbol id="ic-phone" viewBox="0 0 24 24"><path d="M7 3.5h3l1.5 4-2 1.5a11 11 0 005.5 5.5l1.5-2 4 1.5v3a2 2 0 01-2.2 2A16 16 0 015 5.7 2 2 0 017 3.5z"/></symbol><symbol id="ic-camera" viewBox="0 0 24 24"><rect x="3" y="6.5" width="13" height="11" rx="2.5"/><path d="M16 10.5l5-2.5v8l-5-2.5z"/></symbol><symbol id="ic-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M14.8 9.2l-1.6 4.4-4.4 1.6 1.6-4.4z"/></symbol><symbol id="ic-flame" viewBox="0 0 24 24"><path d="M12 21c3.3 0 6-2.4 6-5.6 0-4.3-6-11.4-6-11.4S6 11.1 6 15.4C6 18.6 8.7 21 12 21z"/></symbol><symbol id="ic-trophy" viewBox="0 0 24 24"><path d="M7 4.5h10v4a5 5 0 01-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 002.5 4M17 6h2.5a2.5 2.5 0 01-2.5 4"/><path d="M12 13.5V17M8.5 20h7"/></symbol><symbol id="ic-gift" viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11.5" rx="2"/><path d="M3.5 13.5h17M12 9v11.5"/><path d="M12 9S10.5 4 8 4a2 2 0 000 5zM12 9s1.5-5 4-5a2 2 0 010 5z"/></symbol><symbol id="ic-rocket" viewBox="0 0 24 24"><path d="M12 3c3.5 2 5.5 5.5 5.5 9.5L12 17l-5.5-4.5C6.5 8.5 8.5 5 12 3z"/><circle cx="12" cy="9.5" r="1.6"/><path d="M9 15.5L7 21l3-1.5M15 15.5L17 21l-3-1.5"/></symbol><symbol id="ic-owl" viewBox="0 0 24 24"><path d="M5 9.5a7 7 0 0114 0v4a7 7 0 01-14 0z"/><circle cx="9.5" cy="10.5" r="1.6"/><circle cx="14.5" cy="10.5" r="1.6"/></symbol><symbol id="ic-speech" viewBox="0 0 24 24"><path d="M4 5.5h16v9a2 2 0 01-2 2H10l-6 4V5.5z"/><path d="M8.5 10.5h7"/></symbol><symbol id="ic-scissors" viewBox="0 0 24 24"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.7 8.2L19 18M8.7 15.8L19 6"/></symbol><symbol id="ic-microscope" viewBox="0 0 24 24"><path d="M9 4.5h4v7H9z"/><path d="M11 11.5v3"/><path d="M6.5 19.5h11"/><path d="M8 16.5a6 6 0 008-5"/></symbol><symbol id="ic-ruler" viewBox="0 0 24 24"><rect x="2.5" y="8.5" width="19" height="7" rx="1.5"/><path d="M7 9.8v3M11 9.2v4M15 8.6v3M19 8v4"/></symbol><symbol id="ic-chartline" viewBox="0 0 24 24"><path d="M4 19.5V4.5M4 19.5h15.5"/><path d="M7 15l4-4 3 2.5 5-6"/></symbol><symbol id="ic-swap" viewBox="0 0 24 24"><path d="M4 8.5h13l-3-3M20 15.5H7l3 3"/></symbol><symbol id="ic-arrowleft" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></symbol></svg></body>
        </html>
+

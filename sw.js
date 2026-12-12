@@ -1,7 +1,7 @@
 // Service Worker — حزمة PWA محلية (مسودة، لم تُنشر ولم تُختبر في متصفح)
 // المشروع: whatsapp-chat-viewer | الكاش مُصدَّر: whatsapp-chat-viewer-pwa-v2-6b9993af
 // الدمج: انسخ ملفات الحزمة إلى جذر المستودع بجوار index.html ثم سجّل sw.js (انظر install.js)
-const CACHE = 'whatsapp-chat-viewer-pwa-v6-6b9993af';
+const CACHE = 'whatsapp-chat-viewer-pwa-v7-6b9993af';
 const PREFIX = 'whatsapp-chat-viewer-';
 function isOwnCache(k) { return k.startsWith(PREFIX) && k !== CACHE; }
 const CORE = ["./", "./index.html", "./offline.html", "./manifest.json", "./icon.svg", "./install.js"];
@@ -32,3 +32,7 @@ self.addEventListener('fetch', (e) => {
     }).catch(() => hit))
   );
 });
+
+
+/* update: activate the new SW immediately so fixes reach installed clients */
+self.addEventListener("install", function () { self.skipWaiting(); });
